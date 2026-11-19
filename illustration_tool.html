@@ -94,6 +94,8 @@ body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index
 .btn-gen:disabled { opacity:.45; cursor:not-allowed; }
 .btn-cancel { background:var(--faint); color:var(--dim); border:.5px solid var(--border); }
 .btn-queue { background:var(--accent2); color:#6ba3f7; border:.5px solid rgba(77,138,240,.2); }
+.btn-flat { background:linear-gradient(135deg,#2ea66b,#3cc078 55%,#5fd49b); color:#fff; box-shadow:0 2px 12px rgba(46,166,107,.22); }
+.btn-flat:disabled { opacity:.45; cursor:not-allowed; }
 
 #toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%); z-index:300; background:var(--panel);
   backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:.5px solid var(--border);
@@ -146,11 +148,17 @@ body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index
   </div>
 
   <div class="row"><label>裂变</label>
-    <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text);cursor:pointer;flex:1">
-      <input type="checkbox" id="liebian" style="accent-color:#4d8af0;width:16px;height:16px"> 开启裂变（同风格不同图案）
+    <label style="display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text);cursor:pointer">
+      <input type="checkbox" id="liebianGpt" style="accent-color:#4d8af0;width:15px;height:15px"> GPT
     </label>
-    <select id="liebiancount" style="flex:0 0 auto;width:auto">
-      <option value="2" selected>2 张</option><option value="3">3 张</option><option value="4">4 张</option>
+    <select id="liebianGptCount" style="flex:0 0 auto;width:auto">
+      <option value="1">1 张</option><option value="2" selected>2 张</option><option value="3">3 张</option><option value="4">4 张</option><option value="5">5 张</option><option value="6">6 张</option>
+    </select>
+    <label style="display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text);cursor:pointer">
+      <input type="checkbox" id="liebianDoubao" checked style="accent-color:#4d8af0;width:15px;height:15px"> 豆包
+    </label>
+    <select id="liebianDoubaoCount" style="flex:0 0 auto;width:auto">
+      <option value="1">1 张</option><option value="2" selected>2 张</option><option value="3">3 张</option><option value="4">4 张</option><option value="5">5 张</option><option value="6">6 张</option>
     </select>
   </div>
 
@@ -160,20 +168,19 @@ body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index
 
   <div class="row"><label>张数</label>
     <select id="gptcount">
-      <option value="0">GPT 0 张</option><option value="1">GPT 1 张</option><option value="2" selected>GPT 2 张</option>
-      <option value="3">GPT 3 张</option><option value="4">GPT 4 张</option>
-    </select>
-    <select id="mjcount">
-      <option value="0">MJ 0 张</option><option value="1" selected>MJ 1 批（4张）</option><option value="2">MJ 2 批（8张）</option>
-      <option value="3">MJ 3 批（12张）</option>
+      <option value="0">插画化 0 张</option><option value="1">插画化 1 张</option><option value="2">插画化 2 张</option>
+      <option value="3">插画化 3 张</option><option value="4">插画化 4 张</option>
+      <option value="5">插画化 5 张</option><option value="6" selected>插画化 6 张</option>
+      <option value="8">插画化 8 张</option>
     </select>
   </div>
 
-  <div class="hint">💡 参考图和提示词<b>图文结合</b>一起分析（互为主体）；开启「裂变」可生成同风格不同图案的变体。</div>
+  <div class="hint">💡 参考图和提示词<b>图文结合</b>一起分析（互为主体）；开启「裂变」可生成同配色不同图案的变体。生成引擎：火山引擎豆包 Seedream，视觉：qwen3-vl-plus。</div>
 
   <div class="btnrow">
     <button class="btn-cancel" onclick="A.closeGen()">取消</button>
     <button class="btn-queue" id="queuebtn" onclick="A.queueToBatch()">⏰ 定时队列</button>
+    <button class="btn-flat" id="flatbtn" onclick="A.flatten()">🎨 插画化</button>
     <button class="btn-gen" id="genbtn" onclick="A.generate()">⚡ 立即生成</button>
   </div>
 </div>
@@ -392,12 +399,13 @@ function fallbackCopy(t) {
 function queueToBatch() {
   if (!curRef) { toast('请先拖入/上传参考图','err'); return; }
   var refPrompt = document.getElementById('refprompt').value.trim();
-  var liebian = document.getElementById('liebian').checked;
-  var liebianCount = document.getElementById('liebiancount').value;
+  var liebianGpt = document.getElementById('liebianGpt').checked;
+  var liebianDoubao = document.getElementById('liebianDoubao').checked;
+  var liebianGptCount = document.getElementById('liebianGptCount').value;
+  var liebianDoubaoCount = document.getElementById('liebianDoubaoCount').value;
   var gptCount = document.getElementById('gptcount').value;
-  var mjBatch = document.getElementById('mjcount').value;
   var name = curRef.name || '图片';
-  var body = { image:curRef.dataUrl, name:name, refPrompt:refPrompt, gptCount:parseInt(gptCount,10), mjBatchCount:parseInt(mjBatch,10), liebian:liebian, liebianCount:parseInt(liebianCount,10) };
+  var body = { image:curRef.dataUrl, name:name, refPrompt:refPrompt, gptCount:parseInt(gptCount,10), liebianGpt:liebianGpt, liebianDoubao:liebianDoubao, liebianGptCount:parseInt(liebianGptCount,10), liebianDoubaoCount:parseInt(liebianDoubaoCount,10) };
   fetch(API + '/api/queue', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) })
     .then(function(r){ return r.json(); }).then(function(j){
       if (!j.success) { toast(j.error||'加入失败','err'); return; }
@@ -433,15 +441,16 @@ function closeGen(){ document.getElementById('gen').classList.remove('show'); }
 function generate(){
   if (!curRef) { toast('请先拖入/上传参考图','err'); openGen(); return; }
   var refPrompt = document.getElementById('refprompt').value.trim();
-  var liebian = document.getElementById('liebian').checked;
-  var liebianCount = document.getElementById('liebiancount').value;
+  var liebianGpt = document.getElementById('liebianGpt').checked;
+  var liebianDoubao = document.getElementById('liebianDoubao').checked;
+  var liebianGptCount = document.getElementById('liebianGptCount').value;
+  var liebianDoubaoCount = document.getElementById('liebianDoubaoCount').value;
   var gptCount = document.getElementById('gptcount').value;
-  var mjBatch = document.getElementById('mjcount').value;
   var btn = document.getElementById('genbtn');
   btn.disabled = true; btn.textContent = '提交中…';
   closeGen();
 
-  var body = { image:curRef.dataUrl, refPrompt:refPrompt, gptCount:parseInt(gptCount,10), mjBatchCount:parseInt(mjBatch,10), liebian:liebian, liebianCount:parseInt(liebianCount,10) };
+  var body = { image:curRef.dataUrl, refPrompt:refPrompt, gptCount:parseInt(gptCount,10), liebianGpt:liebianGpt, liebianDoubao:liebianDoubao, liebianGptCount:parseInt(liebianGptCount,10), liebianDoubaoCount:parseInt(liebianDoubaoCount,10) };
 
   fetch(API + '/api/generate', {
     method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
@@ -452,6 +461,27 @@ function generate(){
     poll(j.jobId, n);
     toast('已开始生成，完成后自动出现','ok');
   }).catch(function(e){ toast('提交失败: '+e.message,'err'); btn.disabled=false; btn.textContent='⚡ 开始生成'; });
+}
+
+function flatten(){
+  if (!curRef) { toast('请先拖入/上传要插画化的图','err'); openGen(); return; }
+  var gptCount = parseInt(document.getElementById('gptcount').value, 10) || 1;
+  if (gptCount < 1) gptCount = 1;
+  var btn = document.getElementById('flatbtn');
+  btn.disabled = true; btn.textContent = '插画化中…';
+  closeGen();
+
+  var body = { image:curRef.dataUrl, flatOnly:true, gptCount:gptCount };
+
+  fetch(API + '/api/generate', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if (!j.success) { toast(j.error||'提交失败','err'); btn.disabled=false; btn.textContent='🎨 插画化'; return; }
+    var n = addImage('', '插画化中…', undefined, undefined, 'gen');
+    n._job = j.jobId;
+    poll(j.jobId, n);
+    toast('已开始插画化，完成后自动出现','ok');
+  }).catch(function(e){ toast('提交失败: '+e.message,'err'); btn.disabled=false; btn.textContent='🎨 插画化'; });
 }
 
 function poll(jobId, node) {
@@ -492,9 +522,9 @@ function renderResults(res) {
   var cols = 3;
   var items = [];
   if (res.midImage) items.push({url:res.midImage, label:'中间图'});
-  (res.liebianImages||[]).forEach(function(u,i){ items.push({url:u, label:'裂变中间图 '+(i+1)}); });
-  (res.gptImages||[]).forEach(function(u,i){ items.push({url:u, label:'GPT成品 '+(i+1)}); });
-  (res.mjImages||[]).forEach(function(u,i){ items.push({url:u, label:'MJ成品 '+(i+1)}); });
+  (res.doubaoLiebianImages||[]).forEach(function(u,i){ items.push({url:u, label:'裂变豆包 '+(i+1)}); });
+  (res.gptLiebianImages||[]).forEach(function(u,i){ items.push({url:u, label:'裂变GPT '+(i+1)}); });
+  (res.gptImages||[]).forEach(function(u,i){ items.push({url:u, label:'插画化 '+(i+1)}); });
   items.forEach(function(it, idx){
     var c = s2w(window.innerWidth/2, window.innerHeight/2);
     var col = idx % cols, row = Math.floor(idx / cols);
@@ -538,7 +568,7 @@ function toast(msg, kind) {
 
 window.A = { fit:fit, zoomIn:zoomIn, zoomOut:zoomOut, openGen:openGen, closeGen:closeGen,
   generate:generate, queueToBatch:queueToBatch, batchDownload:batchDownload, uploadRef:uploadRef, dropRef:dropRef, clearRef:clearRef, clearAll:clearAll,
-  analyze:analyze, copyAnalyze:copyAnalyze };
+  analyze:analyze, copyAnalyze:copyAnalyze, flatten:flatten };
 })();
 </script>
 </body>
