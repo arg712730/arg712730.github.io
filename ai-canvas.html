@@ -640,11 +640,19 @@ body::before {
     <select id="gen-model">
       <option value="gpt-image-2" selected>🤖 GPT Image 2（文生图）</option>
       <option value="nano-pro">🍌 Nano Banana Pro（文生图）</option>
+      <option value="nano2-1">🍌 Nano Banana 2.1（文生图）</option>
+      <option value="nano2-1-img2img">🍌 Nano Banana 2.1（以图生图）</option>
       <option value="img2img">🎨 GPT Image 2（以图生图）</option>
       <option value="gpt-image-2.5-sunburst">🌞 GPT Image 2.5 Sunburst（文生图）</option>
       <option value="gpt-image-2.5-flare">⚡ GPT Image 2.5 Flare（文生图）</option>
       <option value="gpt-image-2.5-sunburst-img2img">🌞 GPT Image 2.5 Sunburst（以图生图）</option>
       <option value="gpt-image-2.5-flare-img2img">⚡ GPT Image 2.5 Flare（以图生图）</option>
+      <option value="gpt-image-2.6-sunburst">🌞 GPT Image 2.6 Sunburst（文生图）</option>
+      <option value="gpt-image-2.6-sunburst-img2img">🌞 GPT Image 2.6 Sunburst（以图生图）</option>
+      <option value="gpt-image-2.6-flare">⚡ GPT Image 2.6 Flare（文生图）</option>
+      <option value="gpt-image-2.6-flare-img2img">⚡ GPT Image 2.6 Flare（以图生图）</option>
+      <option value="doubao-55">🫘 豆包 Seedream 5.5（文生图）</option>
+      <option value="doubao-55-img2img">🫘 豆包 Seedream 5.5（以图生图）</option>
     </select>
   </div>
   <div class="row"><label>画面比例</label>
@@ -4059,6 +4067,395 @@ submitImg2img = async function(n, refs, pt, sz, rt) {
     toast('以图生图失败: ' + e.message, 'err');
   }
 };
+
+/* ===== [新增 2026-11-25] Nano Banana 2.1 / GPT Image 2.6 Sunburst / Flare 以图生图支持 =====
+   复用现有 img2img 流程（参考图 OSS 上传 + 轮询），端点换成对应端点 */
+var _img2imgEngine26 = 'gpt-image-2'; // 'gpt-image-2' | 'nano2-1' | 'sunburst26' | 'flare26'
+
+var _origGenerate2 = generate;
+generate = function() {
+  var sel = document.getElementById('gen-model');
+  var mdl = sel.value;
+  var map = { 'nano2-1-img2img': 'nano2-1', 'gpt-image-2.6-sunburst-img2img': 'sunburst26', 'gpt-image-2.6-flare-img2img': 'flare26' };
+  if (map[mdl]) {
+    _img2imgEngine26 = map[mdl];
+    sel.value = 'img2img';
+    try { return _origGenerate2(); } finally { sel.value = mdl; }
+  }
+  _img2imgEngine26 = 'gpt-image-2';
+  return _origGenerate2();
+};
+if (window.A) window.A.generate = generate;
+
+var _origSubmitImg2img3 = submitImg2img;
+submitImg2img = async function(n, refs, pt, sz, rt) {
+  var engine = _img2imgEngine26;
+  if (engine === 'gpt-image-2') return _origSubmitImg2img3(n, refs, pt, sz, rt);
+  try {
+    var cleanRefs = [];
+    for (var i = 0; i < refs.length; i++) {
+      var ref = refs[i];
+      var dataUrl = null;
+      if (ref.indexOf('data:') === 0) dataUrl = ref;
+      else if (ref.indexOf('http') === 0) { try { dataUrl = await refUrlToDataUrl(ref); } catch(e) { console.error('[img2img] toDataUrl http', e); } }
+      else if (ref.indexOf('/') === 0) { try { dataUrl = await refUrlToDataUrl(location.origin + ref); } catch(e) { console.error('[img2img] toDataUrl rel', e); } }
+      var pushed = null;
+      if (dataUrl && dataUrl.indexOf('data:') === 0) {
+        try {
+          var capped = await new Promise(function(resolve) {
+            var img = new Image();
+            img.onload = function() {
+              var w = img.naturalWidth, h = img.naturalHeight, MAX = 1024;
+              if (w > MAX || h > MAX) { var r = Math.min(MAX / w, MAX / h); w = Math.round(w * r); h = Math.round(h * r); }
+              var c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL('image/jpeg', 0.82));
+            };
+            img.onerror = function() { resolve(dataUrl); };
+            img.src = dataUrl;
+          });
+          var upRes = await fetch('/upload-ref-oss', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: capped }) });
+          var upData = await upRes.json();
+          if (upData && upData.success && upData.url) pushed = upData.url;
+        } catch(e) { console.error('[img2img] upload-ref-oss err', e); }
+      }
+      if (!pushed) {
+        if (ref.indexOf('http') === 0) pushed = ref;
+        else throw new Error('参考图 ' + (i + 1) + ' 上传失败（需要 HTTP 图链），请重试');
+      }
+      cleanRefs.push(pushed);
+    }
+    var ep, tq, body, headers;
+    if (engine === 'nano2-1') {
+      ep = MXAPI + '/api/v2/nano2-1';
+      tq = MXAPI + '/api/v2/nano/task';
+      body = { prompt: pt, reference_images: cleanRefs, image_size: sz };
+      if (rt) body.aspect_ratio = rt;
+      headers = { 'Authorization': mxKey, 'Content-Type': 'application/json' };
+    } else {
+      ep = MXAPI + (engine === 'sunburst26' ? '/api/v2/gpt-image-2.6-sunburst' : '/api/v2/gpt-image-2.6-flare');
+      tq = MXAPI + '/api/v2/gpt-image/task';
+      body = { prompt: pt, reference_images: cleanRefs, resolution: sz };
+      if (rt) body.aspect_ratio = rt;
+      headers = { 'Authorization': mxKey, 'Content-Type': 'application/json', 'X-Channel': 'official' };
+    }
+    var r = await fetch(ep, { method: 'POST', headers: headers, body: JSON.stringify(body) });
+    var rawText = await r.text();
+    var d;
+    try { d = JSON.parse(rawText); } catch(pe) {
+      console.error('[img2img] Raw response:', rawText.substring(0, 500));
+      throw new Error('API返回异常(非JSON): ' + pe.message);
+    }
+    if (d.code !== 200) throw new Error('以图生图: ' + (d.message || d.msg || 'code=' + d.code));
+    pollTask(n, tq, d.data.task_id);
+  } catch(e) {
+    n.status = 'failed'; renderNode(n);
+    toast('以图生图失败: ' + e.message, 'err');
+  }
+};
+
+/* ===== [新增 2026-11-25] Nano Banana 2.1 / GPT Image 2.6 Sunburst / Flare 文生图支持 =====
+   Nano Banana 2.1 → /api/v2/nano2-1（任务查询 /api/v2/nano/task，默认通道）
+   GPT Image 2.6 Sunburst/Flare → /api/v2/gpt-image-2.6-sunburst|-flare（任务查询 /api/v2/gpt-image/task，X-Channel: official） */
+var _origSubmitMXAPI3 = submitMXAPI;
+submitMXAPI = async function(n, mdl, pt, sz, rt, refs) {
+  var isNew = (mdl === 'nano2-1' || mdl === 'gpt-image-2.6-sunburst' || mdl === 'gpt-image-2.6-flare');
+  if (!isNew) return _origSubmitMXAPI3(n, mdl, pt, sz, rt, refs);
+  var cleanRefs = [];
+  for (var i = 0; i < refs.length; i++) {
+    if (refs[i].indexOf('data:') === 0) {
+      if (PROXY_BASE) {
+        try {
+          var upRes = await fetch('/upload-ref', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: refs[i] }) });
+          var upData = await upRes.json();
+          if (upData.success && upData.url) cleanRefs.push(upData.url);
+        } catch(e) { console.error('upload-ref error:', e); }
+      }
+    } else {
+      cleanRefs.push(refs[i]);
+    }
+  }
+  var isNano = (mdl === 'nano2-1');
+  var ep, tq, body;
+  if (isNano) {
+    ep = MXAPI + '/api/v2/nano2-1';
+    tq = MXAPI + '/api/v2/nano/task';
+    body = { prompt: pt, reference_images: cleanRefs, image_size: sz };
+    if (rt) body.aspect_ratio = rt;
+  } else {
+    ep = MXAPI + '/api/v2/' + mdl;
+    tq = MXAPI + '/api/v2/gpt-image/task';
+    body = { prompt: pt, reference_images: cleanRefs, resolution: sz };
+    if (rt) body.aspect_ratio = rt;
+  }
+  var headers = { 'Authorization': mxKey, 'Content-Type': 'application/json' };
+  if (!isNano) headers['X-Channel'] = 'official';
+  fetch(ep, {
+    method: 'POST',
+    headers: headers,
+    body: JSON.stringify(body)
+  }).then(function(r) { return r.json(); }).then(function(d) {
+    if (d.code === 200) {
+      pollTask(n, tq, d.data.task_id);
+    } else {
+      n.status = 'failed'; renderNode(n); toast('提交失败: ' + (d.message || '未知错误'), 'err');
+    }
+  }).catch(function(e) {
+    n.status = 'failed'; renderNode(n); toast('网络错误: ' + e.message, 'err');
+  });
+};
+
+/* ===== 豆包 Seedream 5.5 引擎（2026-11-30 修复作用域：从外部 script 移入主 IIFE） ===== */
+(function(){
+  if (window.__doubao55_installed) return;
+  window.__doubao55_installed = true;
+
+  var DOUBAO55_KEY = '__DOUBAO55_KEY__';
+  var DOUBAO55_URL = 'https://ark.cn-beijing.volces.com/api/v3/images/generations';
+  var DOUBAO55_MODEL = 'doubao-seedream-5-5-261028';
+  // 画面比例 -> 2K 档精确像素（Seedream 5.5 文档映射表）
+  var DOUBAO55_RATIO_PX = {
+    '1:1': '2048x2048', '3:4': '1776x2368', '4:3': '2368x1776',
+    '9:16': '1584x2816', '16:9': '2816x1584', '3:2': '2496x1664',
+    '2:3': '1664x2496', '21:9': '3136x1344'
+  };
+
+  // 把参考图统一成火山方舟能吃的格式：base64 data URL 原样保留，http URL 原样保留
+  // （Seedream 5.5 的 image 字段同时支持 URL 和 data:image/...;base64,...）
+    // blob -> data URL（豆包参考图必须 base64）
+  function _db55BlobToDataUrl(blob) {
+    return new Promise(function(res, rej) {
+      var fr = new FileReader();
+      fr.onload = function() { res(fr.result); };
+      fr.onerror = function() { rej(new Error('read failed')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  // 参考图 -> base64 data URL（同源直连优先，/proxy 兜底；彻底绕开 PROXY_BASE）
+  async function _db55RefToDataUrl(ref) {
+    if (!ref) return null;
+    if (ref.indexOf('data:') === 0) return ref;
+    var full = (ref.indexOf('/') === 0) ? (location.origin + ref) : ref;
+    // 1) 同源直连（/canvas-img/ 落盘图、同域图）
+    try {
+      var r0 = await fetch(full);
+      if (r0.ok) { var b0 = await r0.blob(); return await _db55BlobToDataUrl(b0); }
+    } catch(e0) {}
+    // 2) 走同源 /proxy?url=（image_proxy.js 内置，任何域名下都同源可用）
+    try {
+      var pr = await fetch('/proxy?url=' + encodeURIComponent(full));
+      if (pr.ok) { var pb = await pr.blob(); return await _db55BlobToDataUrl(pb); }
+    } catch(e1) {}
+    return null;
+  }
+
+async function submitDoubao55(n, mdl, pt, sz, rt, refs) {
+    var isImg2img = (mdl === 'doubao-55-img2img');
+    var body = { model: DOUBAO55_MODEL, prompt: pt, output_format: 'png', watermark: false };
+
+    // 尺寸：优先按画面比例给精确像素；否则用分辨率档（5.5 只支持 1K/1.5K/2K，4K 降 2K）
+    if (rt && DOUBAO55_RATIO_PX[rt]) {
+      body.size = DOUBAO55_RATIO_PX[rt];
+    } else {
+      body.size = (sz === '4K') ? '2K' : (sz === '1K' ? '1K' : '2K');
+    }
+
+    // 参考图：以图生图时统一转 base64 data URL 再传（豆包 5.5 的 image 只认 base64，http URL 会被其服务器拒）
+    if (isImg2img && refs && refs.length) {
+      var imgs = [];
+      for (var ri = 0; ri < refs.length && imgs.length < 10; ri++) {
+        var dataUrl = await _db55RefToDataUrl(refs[ri]);
+        if (dataUrl && dataUrl.indexOf('data:') === 0) {
+          try { dataUrl = await compressImage(dataUrl, 2048).catch(function(){ return dataUrl; }); } catch(e5) {}
+          imgs.push(dataUrl);
+        } else {
+          toast('⚠️ 第 ' + (ri + 1) + ' 张参考图无法读取，已跳过', 'err');
+        }
+      }
+      if (imgs.length) {
+        body.image = imgs;
+      } else {
+        n.status = 'failed'; renderNode(n);
+        toast('参考图读取失败，无法以图生图', 'err');
+        return;
+      }
+    }
+
+    fetch(DOUBAO55_URL, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + DOUBAO55_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(r) { return r.json(); }).then(function(d) {
+      if (d.data && d.data[0] && d.data[0].url) {
+        n.url = d.data[0].url; n.status = 'done';
+        var img = new Image();
+        img.onload = function() { n.w = Math.min(img.naturalWidth, 600); n.h = (img.naturalHeight / img.naturalWidth) * n.w; renderNode(n); };
+        img.src = n.url;
+        renderNode(n);
+        toast('🫘 豆包 5.5 生成完成！', 'ok');
+      } else {
+        n.status = 'failed'; renderNode(n);
+        var em = (d && d.error && d.error.message) ? d.error.message : (d ? JSON.stringify(d).substring(0, 160) : '空响应');
+        toast('豆包 5.5 失败: ' + em, 'err');
+      }
+    }).catch(function(e) {
+      n.status = 'failed'; renderNode(n);
+      toast('豆包 5.5 网络错误: ' + e.message, 'err');
+    });
+  }
+
+  // monkey-patch：拦截 submitMXAPI，豆包模型走新函数，其余走原逻辑
+  var _origSubmitMXAPI = submitMXAPI;
+  submitMXAPI = function(n, mdl, pt, sz, rt, refs) {
+    if (mdl === 'doubao-55' || mdl === 'doubao-55-img2img') {
+      submitDoubao55(n, mdl, pt, sz, rt, refs || []);
+      return;
+    }
+    return _origSubmitMXAPI(n, mdl, pt, sz, rt, refs);
+  };
+})();
+
+/* ===== [新增 2026-11-30] 生图稳定性增强：提交超时 + 自动重试 + 双GPT兜底 + 快轮询 =====
+   只追加，不改已有代码。文生图(submitMXAPI)与以图生图(submitImg2img)两条链路均覆盖。 */
+(function(){
+  var _RB_RETRY_MAX = 2;                 // 失败最多重试 2 次
+  var _RB_POLL_MS = 2000;                // 轮询间隔 2s（原 5s）
+  var _RB_POLL_MAX = 150;                // 2s × 150 = 300s 总超时
+  var _RB_SUBMIT_TIMEOUT = 75000;        // 提交后 75s 内没进入轮询 → 判提交卡住
+  var _RB_FALLBACK = {                   // 兜底模型链（同为 GPT 家族，画风一致）
+    'gpt-image-2': ['gpt-image-2.6-sunburst', 'gpt-image-2.5-sunburst'],
+    '': ['gpt-image-2.6-sunburst', 'gpt-image-2.5-sunburst'],
+    'gpt-image-2.6-sunburst': ['gpt-image-2.5-sunburst'],
+    'gpt-image-2.5-sunburst': ['gpt-image-2.6-sunburst']
+  };
+
+  // 1) 包装 submitMXAPI：记录本次生图参数（供失败重试用）
+  var _rbOrigSubmit = submitMXAPI;
+  submitMXAPI = function(n, mdl, pt, sz, rt, refs) {
+    if (n) {
+      n._rb = { mdl: mdl, pt: pt, sz: sz, rt: rt, refs: (refs || []) };
+      n._rbCur = mdl;
+      n._rbRetry = 0;
+      n._rbFallbackIdx = -1;
+      n._rbStart = Date.now();
+      n._rbTaskTime = 0;
+      n._rbEpoch = (n._rbEpoch || 0) + 1;
+    }
+    return _rbOrigSubmit(n, mdl, pt, sz, rt, refs);
+  };
+
+  // 2) 包装 submitImg2img：同样记录参数
+  var _rbOrigImg2img = submitImg2img;
+  submitImg2img = function(n, refs, pt, sz, rt) {
+    if (n) {
+      n._rbImg = { refs: refs, pt: pt, sz: sz, rt: rt };
+      n._rbRetry = 0;
+      n._rbFallbackIdx = -1;
+      n._rbStart = Date.now();
+      n._rbTaskTime = 0;
+      n._rbEpoch = (n._rbEpoch || 0) + 1;
+    }
+    return _rbOrigImg2img(n, refs, pt, sz, rt);
+  };
+
+  // 3) 替换 pollTask：快轮询（2s），任务失败/超时标记 failed（由扫描器自动重试）
+  pollTask = function(n, tq, taskId) {
+    if (!n) return;
+    n._rbTaskTime = Date.now();
+    var myEpoch = n._rbEpoch || 0;
+    var attempts = 0;
+    function poll() {
+      if (!n || n.status !== 'generating' || (n._rbEpoch || 0) !== myEpoch) return;
+      fetch(tq + '?task_id=' + taskId, { headers: { 'Authorization': mxKey } })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (!n || n.status !== 'generating' || (n._rbEpoch || 0) !== myEpoch) return;
+          if (d.code !== 200) { n.status = 'failed'; renderNode(n); return; }
+          if (d.data.status === 'completed') {
+            n.url = d.data.result.images[0]; n.status = 'done';
+            var img = new Image();
+            img.onload = function() { n.w = Math.min(img.naturalWidth, 600); n.h = (img.naturalHeight / img.naturalWidth) * n.w; renderNode(n); };
+            img.src = n.url;
+            renderNode(n);
+            toast('生成完成！', 'ok');
+          } else if (d.data.status === 'failed') {
+            n.status = 'failed'; renderNode(n);
+          } else {
+            attempts++;
+            if (attempts < _RB_POLL_MAX) setTimeout(poll, _RB_POLL_MS);
+            else { n.status = 'failed'; renderNode(n); }
+          }
+        })
+        .catch(function() {
+          if (!n || n.status !== 'generating' || (n._rbEpoch || 0) !== myEpoch) return;
+          attempts++;
+          if (attempts < _RB_POLL_MAX) setTimeout(poll, _RB_POLL_MS);
+          else { n.status = 'failed'; renderNode(n); }
+        });
+    }
+    setTimeout(poll, 1000);
+  };
+
+  // 4) 重新提交（重试/兜底共用）
+  function _rbResubmit(n, isImg, p, mdl) {
+    n.status = 'generating';
+    n._rbStart = Date.now();
+    n._rbTaskTime = 0;
+    n._genStart = Date.now();
+    n._rbEpoch = (n._rbEpoch || 0) + 1;
+    renderNode(n);
+    if (isImg) _rbOrigImg2img(n, p.refs, p.pt, p.sz, p.rt);
+    else _rbOrigSubmit(n, mdl, p.pt, p.sz, p.rt, p.refs);
+  }
+
+  // 5) 重试器：提交失败/任务失败/提交卡住 → 重试 → 兜底模型 → 放弃
+  function _rbRetry(n) {
+    if (!n || n.status === 'done') return;
+    var isImg = !!n._rbImg;
+    var p = isImg ? n._rbImg : n._rb;
+    if (!p) { n.status = 'failed'; renderNode(n); return; }
+    if (n._rbRetry < _RB_RETRY_MAX) {
+      n._rbRetry++;
+      _rbResubmit(n, isImg, p, n._rbCur);
+      toast('生成失败，自动重试 ' + n._rbRetry + '/' + _RB_RETRY_MAX + ' …', 'ok');
+      return;
+    }
+    var chain = (!isImg) ? (_RB_FALLBACK[n._rbCur] || null) : null;
+    if (chain) {
+      n._rbFallbackIdx++;
+      if (n._rbFallbackIdx < chain.length) {
+        n._rbCur = chain[n._rbFallbackIdx];
+        n._rbRetry = 0;
+        _rbResubmit(n, isImg, p, n._rbCur);
+        toast('主模型失败，自动切换 ' + n._rbCur + ' …', 'ok');
+        return;
+      }
+    }
+    n._rbDone = true;
+    n.status = 'failed';
+    renderNode(n);
+    toast('生成失败（已自动重试）', 'err');
+  }
+
+  // 6) 扫描器：定期扫 failed / 卡住的生成中节点，自动重试
+  setInterval(function() {
+    var now = Date.now();
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!n || n.type !== 'image') continue;
+      if (n.status === 'failed' && !n._rbDone && (n._rb || n._rbImg)) {
+        _rbRetry(n);
+        continue;
+      }
+      if (n.status === 'generating' && !n._rbTaskTime && n._rbStart && (now - n._rbStart) > _RB_SUBMIT_TIMEOUT) {
+        n.status = 'failed';
+        renderNode(n);
+      }
+    }
+  }, 1200);
+})();
 })();
 
 /* ===== [新增 2026-09-29] 修复聊天框生图参考图不生效 =====
@@ -4097,6 +4494,62 @@ _agentGen = async function(prompt, refUrls, onDone) {
   return _origAgentGen(prompt, refUrls, onDone);
 };
 
+</script>
+
+
+
+
+
+
+
+
+
+<!-- ===== 豆包5.5以图生图：编辑指令提示（新增 2026-11-27，只加不改） ===== -->
+<script>
+(function () {
+  if (window.__doubao55_edit_hint_installed) return;
+  window.__doubao55_edit_hint_installed = true;
+
+  var DEFAULT_EDIT = '保持原图的结构、构图、形状、图案、比例完全不变，把画面质感改成真实实拍质感，光影改成自然柔光，不要改变任何物体的轮廓和位置';
+
+  function applyHint() {
+    var sel = document.getElementById('gen-model');
+    var promptEl = document.getElementById('gen-prompt');
+    if (!sel || !promptEl) return;
+    if (sel.value === 'doubao-55-img2img') {
+      promptEl.placeholder = '编辑指令：保持原图结构不变，把质感/材质/光影改成XX（例：把3D渲染质感改成真实毛绒实拍质感）';
+      var v = promptEl.value.trim();
+      if (!v || v.indexOf('描述你想要的画面') === 0) {
+        promptEl.value = DEFAULT_EDIT;
+      }
+    }
+  }
+
+  var sel = document.getElementById('gen-model');
+  if (sel) sel.addEventListener('change', applyHint);
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', applyHint); } else { applyHint(); }
+})();
+</script>
+
+<!-- ===== 豆包5.5 调试日志（临时，只加不改） ===== -->
+<script>
+(function () {
+  if (window.__doubao_debug_installed) return;
+  window.__doubao_debug_installed = true;
+  if (typeof submitMXAPI !== 'function') return;
+  var _orig = submitMXAPI;
+  submitMXAPI = function (n, mdl, pt, sz, rt, refs) {
+    if (mdl === 'doubao-55' || mdl === 'doubao-55-img2img') {
+      console.log('[调试] 豆包提交:', JSON.stringify({
+        model: mdl,
+        prompt: pt ? pt.substring(0, 60) : '(空)',
+        refsCount: (refs || []).length,
+        refsFirst: (refs && refs[0]) ? String(refs[0]).substring(0, 40) : '(无参考图)'
+      }));
+    }
+    return _orig(n, mdl, pt, sz, rt, refs);
+  };
+})();
 </script>
 </body>
 </html>
