@@ -18,6 +18,7 @@
   }
   if (typeof THREE === 'undefined') loadLocal();
   setTimeout(function(){ if (typeof THREE === 'undefined') loadLocal(); }, 4000);
+
 })();
 
 /* ===== [新增 2026-09-29] 修复聊天框生图参考图不生效 =====
@@ -523,20 +524,20 @@ body::before {
 
 /* Angle Panel */
 #angle-panel { position: fixed; z-index: 200; background: var(--panel); backdrop-filter: blur(48px) saturate(170%); -webkit-backdrop-filter: blur(48px) saturate(170%); border: .5px solid rgba(255,255,255,.06); border-radius: 24px; padding: 24px; width: 440px; box-shadow: 0 16px 64px rgba(0,0,0,.6), var(--glow); display: none; flex-direction: column; gap: 12px; }
-#angle-panel::before { content:''; position:absolute; top:-.5px; left:28px; right:28px; height:.5px; background: linear-gradient(90deg, transparent, rgba(245,158,11,.08), transparent); }
+#angle-panel::before { content:''; position:absolute; top:-.5px; left:28px; right:28px; height:.5px; background: linear-gradient(90deg, transparent, rgba(77,138,240,.10), transparent); }
 #angle-panel.show { display: flex; }
-#angle-panel h3 { font-size: 15px; font-weight: 460; margin:0; background: linear-gradient(135deg, #f59e0b, #e67e00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+#angle-panel h3 { font-size: 15px; font-weight: 460; margin:0; background: linear-gradient(135deg, #6ba3f7, #4d8af0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .angle-presets { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
 .angle-presets button { padding: 5px 10px; border-radius: 10px; border: .5px solid var(--border); background: var(--faint); color: var(--dim); cursor: pointer; font-size: 11px; transition: all .25s ease; }
-.angle-presets button:hover { border-color: #f59e0b; color: #f59e0b; background: rgba(245,158,11,.06); }
-.angle-presets button.active { background: linear-gradient(135deg, #e67e00, #f59e0b); color: #111; border-color: transparent; font-weight: 500; }
-.btn-angle-gen { background: linear-gradient(135deg, #e67e00, #f59e0b); color: #111; border: none; padding: 12px; border-radius: 14px; cursor: pointer; flex: 1; font-size: 13px; font-weight: 500; letter-spacing: -.01em; box-shadow: 0 2px 12px rgba(245,158,11,.18); transition: all .25s ease; }
-.btn-angle-gen:hover { box-shadow: 0 4px 22px rgba(245,158,11,.3); transform: translateY(-.5px); }
+.angle-presets button:hover { border-color: #4d8af0; color: #6ba3f7; background: rgba(77,138,240,.08); }
+.angle-presets button.active { background: linear-gradient(135deg, #3d78e0, #4d8af0); color: #fff; border-color: transparent; font-weight: 500; }
+.btn-angle-gen { background: linear-gradient(135deg, #3d78e0 0%, #4d8af0 50%, #6ba3f7 100%); color: #fff; border: none; padding: 12px; border-radius: 14px; cursor: pointer; flex: 1; font-size: 13px; font-weight: 500; letter-spacing: -.01em; box-shadow: 0 2px 12px rgba(60,120,220,.2); transition: all .25s ease; }
+.btn-angle-gen:hover { box-shadow: 0 4px 22px rgba(60,120,220,.35); transform: translateY(-.5px); }
 .btn-angle-gen:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 </style>
 
 <style>
-.node.agent-target { outline: 2px solid #a855f7 !important; outline-offset: 3px; border-radius: 8px; z-index: 8 !important; }
+.node.agent-target { outline: 2px solid #6ba3f7 !important; outline-offset: 3px; border-radius: 8px; z-index: 8 !important; }
 .msg.user img { max-width: 200px; border-radius: 10px; margin-top: 6px; display:block; }
 #sidebar .s-input { align-items: flex-end; }
 #sidebar .s-input textarea { flex: 1; background: rgba(0,0,0,.3); color: var(--text); border: .5px solid var(--border); padding: 10px 14px; border-radius: 12px; font-size: 12.5px; outline: none; resize: none; max-height: 220px; overflow-y: auto; line-height: 1.5; font-family: inherit; min-height: 40px; }
@@ -566,9 +567,9 @@ body::before {
   <button onclick="A.toggleDescLang()" id="btn-lang" title="切换描述语言">🌐 中文</button>
   <span class="sep"></span>
   <button class="primary" onclick="A.openGen()">✨ AI生图</button>
-  <button onclick="A.openChat()" title="多轮对话式生成：打字出图→上传图改→连续改" style="background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border:none;border-radius:16px;padding:9px 13px;cursor:pointer;font-size:12px;font-weight:480">💬 对话改图</button>
+  <button onclick="A.openChat()" title="多轮对话式生成：打字出图→上传图改→连续改">💬 对话改图</button>
   <span id="ui-mode-badge" style="font-size:11px;padding:4px 9px;border-radius:10px;background:rgba(77,138,240,.18);color:#7db4ff;border:.5px solid rgba(77,138,240,.5);white-space:nowrap">🖌️ AI生图模式</span>
-  <button onclick="A.openAngle()" title="3D角度生成" style="background:linear-gradient(135deg,#e67e00,#f59e0b);color:#111;border:none;border-radius:16px;padding:9px 13px;cursor:pointer;font-size:12px;font-weight:480">📐 角度</button>
+  <button onclick="A.openAngle()" title="3D角度生成">📐 角度</button>
   <button onclick="A.addSticky()">📝 便签</button>
   <span class="sep"></span>
   <button onclick="A.alignLeft()">⫷</button>
@@ -603,17 +604,17 @@ body::before {
     <canvas id="angle-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
   </div>
 
-  <div style="font-size:11px;color:var(--dim);margin-bottom:2px">🧭 水平 <span id="ang-h-val" style="color:#f59e0b">正面·0°</span></div>
+  <div style="font-size:11px;color:var(--dim);margin-bottom:2px">🧭 水平 <span id="ang-h-val" style="color:#6ba3f7">正面·0°</span></div>
   <div class="angle-presets" id="ang-h-presets" style="margin-bottom:1px"></div>
-  <input type="range" id="ang-h-slider" min="0" max="360" value="0" step="1" oninput="A.angleSliderChange()" style="width:100%;accent-color:#f59e0b;margin:0 0 6px">
+  <input type="range" id="ang-h-slider" min="0" max="360" value="0" step="1" oninput="A.angleSliderChange()" style="width:100%;accent-color:#4d8af0;margin:0 0 6px">
 
-  <div style="font-size:11px;color:var(--dim);margin-bottom:2px">📐 垂直 <span id="ang-v-val" style="color:#f59e0b">平视·0°</span></div>
+  <div style="font-size:11px;color:var(--dim);margin-bottom:2px">📐 垂直 <span id="ang-v-val" style="color:#6ba3f7">平视·0°</span></div>
   <div class="angle-presets" id="ang-v-presets" style="margin-bottom:1px"></div>
-  <input type="range" id="ang-v-slider" min="-90" max="90" value="0" step="1" oninput="A.angleSliderChange()" style="width:100%;accent-color:#f59e0b;margin:0 0 6px">
+  <input type="range" id="ang-v-slider" min="-90" max="90" value="0" step="1" oninput="A.angleSliderChange()" style="width:100%;accent-color:#4d8af0;margin:0 0 6px">
 
-  <div style="font-size:11px;color:var(--dim);margin-bottom:2px">🔍 景别 <span id="ang-d-val" style="color:#f59e0b">中景</span></div>
+  <div style="font-size:11px;color:var(--dim);margin-bottom:2px">🔍 景别 <span id="ang-d-val" style="color:#6ba3f7">中景</span></div>
   <div class="angle-presets" id="ang-d-presets" style="margin-bottom:1px"></div>
-  <input type="range" id="ang-d-slider" min="1" max="100" value="50" step="1" oninput="A.angleSliderChange()" style="width:100%;accent-color:#f59e0b;margin:0 0 6px">
+  <input type="range" id="ang-d-slider" min="1" max="100" value="50" step="1" oninput="A.angleSliderChange()" style="width:100%;accent-color:#4d8af0;margin:0 0 6px">
 
   <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:2px">
     <div style="flex:1">
@@ -626,6 +627,18 @@ body::before {
     </div>
   </div>
   <input type="file" id="angle-ref-file" accept="image/*" style="display:none" onchange="A.angleHandleUpload(this.files)">
+
+  <div style="margin-top:8px;border-top:1px solid var(--border);padding-top:8px">
+    <div style="font-size:11px;color:var(--dim);margin-bottom:4px">📌 角度方案（共享）</div>
+    <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+      <select id="ang-preset-lib" onchange="A.anglePresetApply()" style="flex:1;background:rgba(0,0,0,.3);color:var(--text);border:.5px solid var(--border);padding:6px 8px;border-radius:8px;font-size:12px;outline:none"><option value="">— 角度方案 —</option></select>
+      <button id="ang-preset-del" onclick="A.anglePresetDelete()" style="background:rgba(0,0,0,.3);color:var(--danger);border:.5px solid var(--border);border-radius:8px;padding:6px 8px;cursor:pointer;font-size:12px" title="删除选中的方案">🗑</button>
+    </div>
+    <div style="display:flex;gap:6px">
+      <input id="ang-preset-name" placeholder="方案名字（如：俯拍45度特写）" style="flex:1;background:rgba(0,0,0,.3);color:var(--text);border:.5px solid var(--border);padding:6px 8px;border-radius:8px;font-size:12px;outline:none">
+      <button id="ang-preset-save" onclick="A.anglePresetSave()" style="background:linear-gradient(135deg,#3d78e0,#4d8af0);border:none;border-radius:8px;color:#fff;padding:6px 12px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap">💾保存方案</button>
+    </div>
+  </div>
 
   <div class="btn-row" style="margin-top:2px">
     <button class="btn-cancel" onclick="A.closeAngle()">取消</button>
@@ -1564,7 +1577,7 @@ wrap.addEventListener('drop', function(e) {
     return;
   }
   for (var i = 0; i < fs.length; i++) {
-    (function(f) {
+    (function(f, idx) {
       if (!f.type.match(/^image\//)) return;
       var reader = new FileReader();
       reader.onload = function(ev) {
@@ -1572,14 +1585,15 @@ wrap.addEventListener('drop', function(e) {
         var img = new Image();
         img.onload = function() {
           var nw = Math.min(img.naturalWidth, 600), nh = (img.naturalHeight / img.naturalWidth) * nw;
-          var n = { id: 'img-' + (nextId++), type: 'image', x: w.x - nw/2, y: w.y - nh/2, w: nw, h: nh, url: ev.target.result, label: f.name, status: 'done' };
+          // [fix 2026-12-02] 多张拖入时按索引错开位置，避免完全重叠导致双击只能命中最上面一张
+          var n = { id: 'img-' + (nextId++), type: 'image', x: w.x - nw/2 + idx * 40, y: w.y - nh/2 + idx * 40, w: nw, h: nh, url: ev.target.result, label: f.name, status: 'done' };
           nodes.push(n); renderNode(n);
         };
         img.src = ev.target.result;
         toast('已添加: ' + f.name, 'ok');
       };
       reader.readAsDataURL(f);
-    })(fs[i]);
+    })(fs[i], i);
   }
 });
 
@@ -1608,14 +1622,11 @@ function openGen(x, y) {
     document.getElementById('gen-panel').setAttribute('data-x', x);
     document.getElementById('gen-panel').setAttribute('data-y', y);
   }
-  // Clear previous refs before opening fresh
-  (function() {
-    var refs = document.getElementById('refs');
-    if (!refs) return;
-    refs.querySelectorAll('.ref-item').forEach(function(el) { el.remove(); });
-  })();
-  // Auto add selected image as ref (http or data URL)
-  if (sel.size === 1) {
+  // [fix 2026-12-02] 不再清空已有参考图：双击添加的多张参考图会被打开面板时清空，导致「只能加一张」。
+  // 现在仅在参考图列表为空时，才自动带入选中的图；已有参考图一律保留。
+  var _refsEl = document.getElementById('refs');
+  var _hasRefs = _refsEl && _refsEl.querySelectorAll('.ref-item').length > 0;
+  if (!_hasRefs && sel.size === 1) {
     var sid = sel.values().next().value;
     var sn = findNode(sid);
     if (sn && sn.type === 'image' && sn.status === 'done' && sn.url && (sn.url.indexOf('http') === 0 || sn.url.indexOf('data:') === 0)) {
@@ -1645,9 +1656,14 @@ document.getElementById('gen-denoise').addEventListener('input', function() {
 function addRefUrl(url) {
   if (!url) return;
   var list = document.getElementById('refs');
-  // Use simplified dedup: check last part of URL
-  var short = url.split('/').pop().split('?')[0];
-  if (list.querySelector('[d-url$="' + short + '"]')) return;
+  // [fix 2026-12-02] 去重改为「完整 URL 精确匹配」。旧逻辑取 URL 最后一段做后缀匹配，
+  // 对 data URL（base64）只会剩尾部几个字符——两张不同的 jpg 都以 FF D9 结尾、base64 尾部相同（如 "2Q=="），
+  // 会被误判成重复 → 第二张加不进去。改成整串精确比对即可。
+  var exists = false;
+  list.querySelectorAll('.ref-item').forEach(function(el) {
+    if (el.getAttribute('d-url') === url) exists = true;
+  });
+  if (exists) return;
   var item = document.createElement('div'); item.className = 'ref-item'; item.setAttribute('d-url', url);
   item.innerHTML = '<img src="' + url + '" onerror="this.style.display=\'none\'"><span class="rm" onclick="this.parentElement.remove()">×</span><span class="st loading">⏳</span>';
   list.insertBefore(item, list.lastElementChild);
@@ -1938,10 +1954,11 @@ function pollTask(n, tq, taskId) {
       if (d.code !== 200) { n.status = 'failed'; renderNode(n); toast('查询失败', 'err'); return; }
       if (d.data.status === 'completed') {
         n.url = d.data.result.images[0]; n.status = 'done';
+        autoSave();
         var img = new Image();
         img.onload = function() {
           n.w = Math.min(img.naturalWidth, 600); n.h = (img.naturalHeight / img.naturalWidth) * n.w;
-          renderNode(n);
+          renderNode(n); autoSave();
         };
         img.src = n.url;
         renderNode(n);
@@ -2141,10 +2158,11 @@ function confirmOutpaint() {
   }).then(function(r) { return r.json(); }).then(function(d) {
     if (d.success && d.url) {
       nn.url = d.url; nn.status = 'done';
+      autoSave();
       var img = new Image();
       img.onload = function() {
         nn.w = Math.min(img.naturalWidth, 800); nn.h = (img.naturalHeight / img.naturalWidth) * nn.w;
-        renderNode(nn);
+        renderNode(nn); autoSave();
       };
       img.src = d.url; renderNode(nn);
       toast('扩图完成！', 'ok');
@@ -3085,6 +3103,7 @@ function openAngle() {
   if (angleRefDataUrl) { var img = document.getElementById('angle-preview-img'); img.src = angleRefDataUrl; img.style.display = 'block'; document.getElementById('angle-preview-empty').style.display = 'none'; document.getElementById('angle-upload-hint').textContent = '✅ 已就绪'; updatePlaneTexture(); }
   updateAngleLabels();
   updateAngle3D();
+  anglePresetLoad();
   toast('选好角度点生成', 'ok');
 }
 function closeAngle() { document.getElementById('angle-panel').classList.remove('show'); }
@@ -3237,6 +3256,63 @@ function angleSetH(deg){angH=deg;document.getElementById('ang-h-slider').value=d
 function angleSetV(deg){angV=deg;document.getElementById('ang-v-slider').value=deg;updateAngleLabels();updateAngle3D();}
 function angleSetD(val){angD=val;document.getElementById('ang-d-slider').value=val;updateAngleLabels();updateAngle3D();}
 
+// 角度方案（服务端共享）：加载/套用/保存/删除
+var _anglePresets = [];
+function anglePresetLoad() {
+  fetch('/presets?type=angle').then(function (r) { return r.json(); }).then(function (d) {
+    _anglePresets = (d && d.presets) || [];
+    var sel = document.getElementById('ang-preset-lib');
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">— 角度方案 —</option>';
+    _anglePresets.forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p.name; o.textContent = p.name;
+      sel.appendChild(o);
+    });
+    if (cur) sel.value = cur;
+  }).catch(function () {});
+}
+function anglePresetApply() {
+  var sel = document.getElementById('ang-preset-lib');
+  var name = sel && sel.value;
+  if (!name) return;
+  for (var i = 0; i < _anglePresets.length; i++) {
+    if (_anglePresets[i].name === name) {
+      var c = _anglePresets[i].config || {};
+      angH = parseInt(c.h, 10) || 0;
+      angV = parseInt(c.v, 10) || 0;
+      angD = parseInt(c.d, 10) || 50;
+      document.getElementById('ang-h-slider').value = angH;
+      document.getElementById('ang-v-slider').value = angV;
+      document.getElementById('ang-d-slider').value = angD;
+      updateAngleLabels(); updateAngle3D();
+      toast('已套用角度方案：' + name, 'ok');
+      return;
+    }
+  }
+}
+function anglePresetSave() {
+  var name = (document.getElementById('ang-preset-name').value || '').trim();
+  if (!name) { toast('先给方案起个名字', 'err'); return; }
+  var config = { h: angH, v: angV, d: angD };
+  fetch('/preset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'angle', name: name, config: config }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.success) { toast('已保存角度方案：' + name, 'ok'); anglePresetLoad(); }
+      else { toast('保存失败：' + ((d && d.error) || '未知'), 'err'); }
+    }).catch(function () { toast('保存失败（网络）', 'err'); });
+}
+function anglePresetDelete() {
+  var sel = document.getElementById('ang-preset-lib');
+  var name = sel && sel.value;
+  if (!name) { toast('先在下拉里选一个要删的方案', 'err'); return; }
+  fetch('/preset?type=angle&name=' + encodeURIComponent(name), { method: 'DELETE' })
+    .then(function (r) { return r.json(); })
+    .then(function () { toast('已删除：' + name, 'ok'); anglePresetLoad(); })
+    .catch(function () { toast('删除失败（网络）', 'err'); });
+}
+
 function angleHandleUpload(files){
   if(!files.length)return; var f=files[0];
   if(!f.type.startsWith('image/'))return toast('请选择图片文件','err');
@@ -3271,7 +3347,7 @@ function generateAngle(){
   var rt=document.getElementById('ang-ratio').value;
   closeAngle(); toast('📐 角度生成已提交','ok');
   var px=(-wx+window.innerWidth/2)/scale, py=(-wy+window.innerHeight/2)/scale;
-  var ph='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect fill="#16213e" width="400" height="300" rx="8"/><text fill="#f59e0b" font-family="sans-serif" font-size="13" text-anchor="middle" x="200" y="140">角度生成中...</text></svg>');
+  var ph='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect fill="#16213e" width="400" height="300" rx="8"/><text fill="#6ba3f7" font-family="sans-serif" font-size="13" text-anchor="middle" x="200" y="140">角度生成中...</text></svg>');
   var n=addImage(px+(Math.random()-.5)*100,py+(Math.random()-.5)*100,ph,prompt.substring(0,40),'generating');
   submitImg2img(n,refs,prompt,sz,rt);
 }
@@ -3302,8 +3378,56 @@ window.A = {
   openAngle: openAngle, closeAngle: closeAngle,
   generateAngle: generateAngle, angleSliderChange: angleSliderChange,
   angleSetH: angleSetH, angleSetV: angleSetV, angleSetD: angleSetD,
+  anglePresetLoad: anglePresetLoad, anglePresetSave: anglePresetSave, anglePresetApply: anglePresetApply, anglePresetDelete: anglePresetDelete,
   angleHandleUpload: angleHandleUpload,
   switchProject: switchProject, createProject: createProject, renameProject: renameProject, deleteProject: deleteProject
+};
+
+/* ===== [新增 2026-12-01] 暴露取图接口给宠物助手（只加不改）：返回当前框选图 URL，无则返回最近一张图 ===== */
+window.__canvasGetSelImage = function() {
+  try {
+    if (sel && sel.size >= 1) {
+      var it = sel.values();
+      for (var v = it.next(); !v.done; v = it.next()) {
+        var n = findNode(v.value);
+        if (n && n.type === 'image' && n.url) return n.url;
+      }
+    }
+    if (nodes && nodes.length) {
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        if (nodes[i] && nodes[i].type === 'image' && nodes[i].url) return nodes[i].url;
+      }
+    }
+  } catch (e) {}
+  return null;
+};
+
+/* ===== [新增 2026-12-01] 暴露“取图并转 data URL”接口（只加不改）：直接返回可发给视觉模型的 data URL ===== */
+window.__canvasGetSelImageDataUrl = function() {
+  var url = window.__canvasGetSelImage();
+  if (!url) return Promise.resolve(null);
+  if (url.indexOf('data:') === 0) return Promise.resolve(url);
+  var full = url;
+  if (url.indexOf('/') === 0) full = location.origin + url;
+  function toData(blob) {
+    return new Promise(function(res, rej) {
+      var fr = new FileReader();
+      fr.onload = function() { res(fr.result); };
+      fr.onerror = function() { rej(new Error('读取失败')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  // 1) 直接 fetch（同源 /canvas-img 一定能成功；跨源 http 若 CORS 允许也能成功）
+  return fetch(full).then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.blob();
+  }).then(toData).catch(function() {
+    // 2) 兜底：走 proxy（若可用）
+    if (typeof refUrlToDataUrl === 'function') {
+      try { return refUrlToDataUrl(full); } catch (e) {}
+    }
+    throw new Error('无法读取该图');
+  });
 };
 
 
@@ -3590,7 +3714,7 @@ function _describePromptOne(url, i, total) {
       _promptCache[pid] = data.prompt_en;
       var fullText = (data.text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
       var html = '🎨 ' + label + '<div style="background:rgba(0,0,0,.22);padding:10px 12px;border-radius:8px;margin:6px 0;font-size:12px;line-height:1.7">' + fullText + '</div>';
-      html += '<button onclick="_fillGenPrompt(\'' + pid + '\')" style="background:linear-gradient(135deg,#4d8af0,#7c3aed);color:#fff;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12px">📝 填入文生图提示词并生成</button>';
+      html += '<button onclick="_fillGenPrompt(\'' + pid + '\')" style="background:linear-gradient(135deg,#3d78e0,#4d8af0);color:#fff;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12px">📝 填入文生图提示词并生成</button>';
       agentMsg('bot', html);
     } else {
       agentMsg('bot', '❌ 提示词分析失败: ' + (data.error || '未知错误'));
@@ -3909,7 +4033,7 @@ function _updateGenBadge(n, pct) {
   if (!badge) return;
   badge.innerHTML = '生成中 ' + pct + '%' +
     '<div style="margin-top:5px;height:3px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden">' +
-    '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#4d8af0,#7c3aed);border-radius:2px;transition:width .5s"></div></div>';
+    '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#3d78e0,#4d8af0);border-radius:2px;transition:width .5s"></div></div>';
 }
 var _genProgressTimer = setInterval(function() {
   var now = Date.now();
@@ -4375,8 +4499,9 @@ async function submitDoubao55(n, mdl, pt, sz, rt, refs) {
           if (d.code !== 200) { n.status = 'failed'; renderNode(n); return; }
           if (d.data.status === 'completed') {
             n.url = d.data.result.images[0]; n.status = 'done';
+            autoSave();
             var img = new Image();
-            img.onload = function() { n.w = Math.min(img.naturalWidth, 600); n.h = (img.naturalHeight / img.naturalWidth) * n.w; renderNode(n); };
+            img.onload = function() { n.w = Math.min(img.naturalWidth, 600); n.h = (img.naturalHeight / img.naturalWidth) * n.w; renderNode(n); autoSave(); };
             img.src = n.url;
             renderNode(n);
             toast('生成完成！', 'ok');
@@ -4456,6 +4581,1299 @@ async function submitDoubao55(n, mdl, pt, sz, rt, refs) {
     }
   }, 1200);
 })();
+
+/* ===== [新增 2026-11-30] 工作大脑：我是谁 + 生图自动记忆 + 团队灵感检索 =====
+   纵向：记录每个人每次生图（谁/提示词/模型/结果）→ 团队共享记忆。
+   横向：点「谁做过类似的」检索团队记录，一键借鉴提示词+参考图。 */
+(function(){
+  var _WHO_KEY = 'canvas_who';
+
+  function whoGet() { return localStorage.getItem(_WHO_KEY) || ''; }
+  function whoSet(w) { localStorage.setItem(_WHO_KEY, w); }
+
+  function timeGreet() {
+    var h = new Date().getHours();
+    if (h >= 5 && h < 12) return '早上好';
+    if (h >= 12 && h < 18) return '下午好';
+    if (h >= 18 && h < 23) return '晚上好';
+    return '夜深了';
+  }
+  function greet(w) {
+    if (!w) return;
+    toast('👋 ' + timeGreet() + '，' + w + '！', 'ok');
+  }
+
+  function showNameModal() {
+    var old = document.getElementById('who-modal');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'who-modal';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)';
+    var box = document.createElement('div');
+    box.style.cssText = 'background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;max-width:420px;width:92%;box-shadow:0 12px 48px rgba(0,0,0,.6)';
+    box.innerHTML = '<div style="font-size:16px;font-weight:600;margin-bottom:6px">👋 你好，怎么称呼你？</div>' +
+      '<div style="font-size:12px;color:var(--dim);margin-bottom:14px">写下你的名字，方便团队互相找灵感、也方便记录</div>' +
+      '<input id="who-input" type="text" placeholder="输入你的名字" maxlength="20" style="width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-size:14px;outline:none">' +
+      '<div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px"><button data-who-skip style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:12px;padding:6px 10px">先跳过</button><button data-who-save style="background:linear-gradient(135deg,#3d78e0,#4d8af0);color:#fff;border:none;border-radius:10px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:500">确定</button></div>';
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+    var input = box.querySelector('#who-input');
+    var cur = whoGet();
+    if (cur) input.value = cur;
+    function save() {
+      var w = input.value.trim();
+      if (!w) { toast('请写下你的名字', 'err'); input.focus(); return; }
+      whoSet(w);
+      updateWhoLabel();
+      ov.remove();
+      greet(w);
+    }
+    box.querySelector('[data-who-save]').addEventListener('click', save);
+    box.querySelector('[data-who-skip]').addEventListener('click', function() { ov.remove(); });
+    ov.addEventListener('click', function(e) { if (e.target === ov) ov.remove(); });
+    input.addEventListener('keydown', function(e) { if (e.key === 'Enter') save(); });
+    setTimeout(function() { input.focus(); }, 60);
+  }
+
+  // 1) 我的名字（注入工具栏：显示当前名字，点击修改）
+  function updateWhoLabel() {
+    var lbl = document.getElementById('who-label');
+    if (lbl) lbl.textContent = whoGet() || '👤 我是谁';
+  }
+  function injectWhoLabel() {
+    var tb = document.getElementById('toolbar');
+    if (!tb || document.getElementById('who-label')) return;
+    var b = document.createElement('button');
+    b.id = 'who-label';
+    b.title = '点击设置/修改你的名字';
+    b.textContent = whoGet() || '👤 我是谁';
+    b.style.cssText = 'background:transparent;color:var(--accent);border:1px solid var(--border);padding:6px 10px;border-radius:12px;cursor:pointer;font-size:11.5px;font-weight:500;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 2px';
+    b.addEventListener('click', showNameModal);
+    var badge = document.getElementById('save-badge');
+    if (badge) tb.insertBefore(b, badge); else tb.appendChild(b);
+  }
+
+  // 2) 自动记忆：扫描已完成的生图节点，记录一条到团队大脑
+  function brainRecordNode(n, status) {
+    try {
+      var p = n._rb || n._rbImg;
+      var prompt = p ? (p.pt || '') : '';
+      var model = n._rb ? (n._rb.mdl || '') : 'img2img';
+      if (!prompt || prompt.length < 2) return;
+      fetch('/brain/record', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ who: whoGet(), prompt: prompt, model: model, status: status, url: n.url || '', ts: Date.now() })
+      }).catch(function(){});
+    } catch(e) {}
+  }
+
+  setInterval(function() {
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!n || n.type !== 'image' || n._brainRecorded) continue;
+      if (!n._rb && !n._rbImg) continue;
+      if (n.status === 'done') { n._brainRecorded = true; brainRecordNode(n, 'done'); }
+      else if (n.status === 'failed' && n._rbDone) { n._brainRecorded = true; brainRecordNode(n, 'failed'); }
+    }
+  }, 2000);
+
+  // 3) 谁做过类似的：搜索 + 灵感卡 + 一键借鉴
+  function injectSearchButton() {
+    var tb = document.getElementById('toolbar');
+    if (!tb || document.getElementById('brain-search-btn')) return;
+    var b = document.createElement('button');
+    b.id = 'brain-search-btn';
+    b.title = '问一句：团队里有没有人做过类似的';
+    b.textContent = '🔎 谁做过类似的';
+    b.style.cssText = 'background:transparent;color:var(--dim);border:none;border-radius:16px;padding:9px 13px;cursor:pointer;font-size:12px;font-weight:500';
+    b.addEventListener('click', brainSearch);
+    var badge = document.getElementById('save-badge');
+    if (badge) tb.insertBefore(b, badge); else tb.appendChild(b);
+  }
+
+  function brainSearch() {
+    var ptEl = document.getElementById('gen-prompt');
+    var q = ptEl ? ptEl.value.trim() : '';
+    if (!q) { toast('先在生图框里输入你的想法，我再帮你在团队里找类似的', 'err'); openGen(); return; }
+    toast('正在搜团队记录…', 'ok');
+    fetch('/brain/search?q=' + encodeURIComponent(q))
+      .then(function(r) { return r.json(); })
+      .then(function(d) { showBrainResults(q, d.hits || []); })
+      .catch(function(e) { toast('搜索失败: ' + e.message, 'err'); });
+  }
+
+  function showBrainResults(q, hits) {
+    var old = document.getElementById('brain-panel');
+    if (old) old.remove();
+    var panel = document.createElement('div');
+    panel.id = 'brain-panel';
+    panel.style.cssText = 'position:fixed;top:70px;right:16px;z-index:200;width:330px;max-height:72vh;overflow:auto;background:var(--panel);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:0 8px 32px rgba(0,0,0,.5)';
+    var hd = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:13px">🔎 团队里做过的类似</b><button data-brain-close style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:16px;line-height:1">×</button></div>';
+    var body = '';
+    if (!hits.length) {
+      body = '<div style="font-size:12px;color:var(--dim);padding:12px 0">没有找到类似的记录，放心做你的吧。</div>';
+    } else {
+      body = hits.map(function(h, i) {
+        var who = h.who || '未署名';
+        var when = h.ts ? new Date(h.ts).toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' }) : '';
+        var pt = (h.prompt || '').substring(0, 90);
+        var img = h.url ? '<img src="' + h.url.replace(/"/g, '&quot;') + '" style="width:56px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0;background:var(--faint)" onerror="this.style.display=\'none\'">' : '';
+        return '<div style="display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--border);align-items:flex-start">' + img +
+          '<div style="flex:1;min-width:0"><div style="font-size:11px;color:var(--accent)">' + who + (when ? ' · ' + when : '') + '</div>' +
+          '<div style="font-size:12px;color:var(--text);margin:3px 0;word-break:break-all">' + pt + (h.prompt && h.prompt.length > 90 ? '…' : '') + '</div>' +
+          '<button data-borrow="' + i + '" style="background:var(--faint);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:3px 10px;cursor:pointer;font-size:11px">一键借鉴</button></div></div>';
+      }).join('');
+    }
+    panel.innerHTML = hd + body;
+    document.body.appendChild(panel);
+    var closeBtn = panel.querySelector('[data-brain-close]');
+    if (closeBtn) closeBtn.addEventListener('click', function() { panel.remove(); });
+    panel.querySelectorAll('[data-borrow]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        brainBorrow(hits[parseInt(btn.getAttribute('data-borrow'), 10)]);
+      });
+    });
+  }
+
+  function brainBorrow(h) {
+    if (!h) return;
+    var ptEl = document.getElementById('gen-prompt');
+    if (ptEl) ptEl.value = h.prompt || '';
+    if (h.url) addRefUrl(h.url);
+    toast('已借鉴 ' + (h.who || '同事') + ' 的提示词与参考图，可在此基础上改', 'ok');
+    openGen();
+    var panel = document.getElementById('brain-panel');
+    if (panel) panel.remove();
+  }
+
+  // 初始化：自动识别 + 打招呼
+  injectWhoLabel();
+  injectSearchButton();
+  var _whoNow = whoGet();
+  if (_whoNow) {
+    greet(_whoNow);
+  } else {
+    showNameModal();
+  }
+})();
+
+/* ===== [新增 2026-11-30] 工作大脑·学习层：留用标记 + 习惯画像 + 自动注入 ===== */
+(function(){
+  function whoGet() { return localStorage.getItem('canvas_who') || ''; }
+  var _profileCache = null;
+
+  function refreshProfile() {
+    var who = whoGet();
+    if (!who) { _profileCache = null; return; }
+    fetch('/brain/profile?who=' + encodeURIComponent(who))
+      .then(function(r) { return r.json(); })
+      .then(function(d) { _profileCache = (d && d.profile) || null; })
+      .catch(function() {});
+  }
+
+  // 1) 留用标记：下载 = 采用/喜欢
+  var _learnOrigDownload = downloadImage;
+  downloadImage = function(n) {
+    try {
+      if (n && whoGet()) {
+        var p = n._rb || n._rbImg;
+        fetch('/brain/like', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            who: whoGet(),
+            prompt: p ? (p.pt || '') : '',
+            model: n._rb ? (n._rb.mdl || '') : 'img2img',
+            url: n.url || '',
+            ts: Date.now()
+          })
+        }).catch(function() {});
+      }
+    } catch(e) {}
+    return _learnOrigDownload(n);
+  };
+
+  // 2) 自动注入：文生图时按习惯补风格词
+  var _learnOrigGenerate = generate;
+  generate = function() {
+    var sel = document.getElementById('gen-model');
+    var mdl = sel ? (sel.value || '') : '';
+    var isImg2img = (mdl.indexOf('img2img') !== -1);
+    if (!isImg2img && _profileCache && _profileCache.styleWords && _profileCache.styleWords.length) {
+      var ptEl = document.getElementById('gen-prompt');
+      if (ptEl) {
+        var cur = ptEl.value || '';
+        var missing = [];
+        for (var i = 0; i < _profileCache.styleWords.length && missing.length < 4; i++) {
+          var w = _profileCache.styleWords[i];
+          if (cur.indexOf(w) === -1) missing.push(w);
+        }
+        if (missing.length) {
+          ptEl.value = cur + (cur.trim() ? '，' : '') + missing.join('，');
+          toast('✨ 已按你的习惯附加风格：' + missing.join('、'), 'ok');
+        }
+      }
+    }
+    return _learnOrigGenerate();
+  };
+
+  // 3) 打开生图面板时刷新画像
+  var _learnOrigOpenGen = openGen;
+  openGen = function(x, y) { refreshProfile(); return _learnOrigOpenGen(x, y); };
+
+  // 4) 身份变化后刷新画像
+  setInterval(function() {
+    var w = whoGet();
+    if (_profileCache && _profileCache.who !== w) { _profileCache = null; refreshProfile(); }
+    else if (!_profileCache && w) { refreshProfile(); }
+  }, 6000);
+
+  refreshProfile();
+})();
+
+/* ===== [新增 2026-11-30] 摄影棚光线：本地实时打光（WebGL，多光效+图案+硬度蒙版） ===== */
+(function(){
+  function getSelectedImage() {
+    var arr = [];
+    sel.forEach(function(id) {
+      var n = findNode(id);
+      if (n && n.type === 'image' && n.url && n.status === 'done') arr.push(n);
+    });
+    return arr.length ? arr[0] : null;
+  }
+
+  function injectLightButton() {
+    var tb = document.getElementById('toolbar');
+    if (!tb || document.getElementById('light-btn')) return;
+    var b = document.createElement('button');
+    b.id = 'light-btn';
+    b.title = '摄影棚光线：本地实时打光（光效+图案+蒙版）';
+    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1.5 1.6 1.5 2.5h5c0-.9.7-1.8 1.5-2.5A6 6 0 0 0 12 3z"/></svg><span style="margin-left:5px">摄影棚光线</span>';
+    b.style.cssText = 'background:transparent;color:var(--dim);border:none;border-radius:13px;padding:8px 12px;cursor:pointer;font-size:12.5px;font-weight:500;display:inline-flex;align-items:center';
+    b.addEventListener('click', openLightPanel);
+    var badge = document.getElementById('save-badge');
+    if (badge) tb.insertBefore(b, badge); else tb.appendChild(b);
+  }
+
+  function loadImageSafe(url) {
+    return new Promise(function(resolve, reject) {
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() { resolve(img); };
+      img.onerror = function() { reject(new Error('load failed')); };
+      var target = url;
+      if (url.indexOf('data:') === 0) target = url;
+      else if (url.indexOf('http') === 0) target = '/proxy?url=' + encodeURIComponent(url);
+      img.src = target;
+    });
+  }
+
+  function openLightPanel() {
+    var img = getSelectedImage();
+    if (!img) { toast('先在画布上点选一张产品图，再打光', 'err'); return; }
+    toast('加载图片…', 'ok');
+    loadImageSafe(img.url).then(function(image) {
+      buildLightPanel(img, image);
+    }).catch(function(e) {
+      toast('图片加载失败，换一张试试', 'err');
+      console.error('[light]', e);
+    });
+  }
+
+  function buildLightPanel(img, image) {
+    var old = document.getElementById('light-panel');
+    if (old) old.remove();
+    var panel = document.createElement('div');
+    panel.id = 'light-panel';
+    panel.style.cssText = 'position:fixed;top:70px;right:16px;z-index:200;width:340px;max-height:92vh;overflow:auto;background:var(--panel);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:0 8px 32px rgba(0,0,0,.5)';
+
+    var PREV_W = 300;
+    var PREV_H = Math.max(160, Math.round(PREV_W * image.naturalHeight / image.naturalWidth));
+    var hd = '<div id="light-panel-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move"><b style="font-size:13px">💡 摄影棚光线（实时）</b><div style="display:flex;gap:6px;align-items:center"><button id="light-resize" title="放大/缩小" style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:15px;line-height:1">⤢</button><button data-light-close style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:16px;line-height:1">×</button></div></div>';
+    var stage = '<div style="position:relative;width:100%;margin-bottom:10px;border-radius:10px;overflow:hidden;background:#000"><canvas id="light-canvas" width="' + PREV_W + '" height="' + PREV_H + '" style="display:block;width:100%;cursor:crosshair"></canvas><div id="light-dot" style="position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffd54d 45%,transparent 70%);box-shadow:0 0 18px 5px rgba(255,213,77,.55);pointer-events:none"></div></div>';
+    var modeRow = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><div style="font-size:12px">光从 <span id="light-dir" style="color:#ffd54d;font-weight:600">上方</span> 打来</div><select id="light-mode" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:5px 8px;font-size:12px;outline:none"><option value="0">点光</option><option value="1" selected>柔光</option><option value="2">方向光</option></select></div>';
+    var patRow = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:11.5px;color:var(--dim)">场景图案</div><select id="light-pattern" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:5px 8px;font-size:12px;outline:none"><option value="0" selected>无</option><option value="1">百叶帘（条纹光）</option><option value="2">窗格（格子光）</option></select></div>';
+    var toolRow = '<div style="display:flex;gap:6px;margin-bottom:12px"><button data-ltool="brush" class="ltool" style="flex:1;background:var(--accent2);color:#6ba3f7;border:1px solid rgba(77,138,240,.3);border-radius:9px;padding:7px;cursor:pointer;font-size:12px">🖌 画笔</button><button data-ltool="erase" class="ltool" style="flex:1;background:var(--faint);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:7px;cursor:pointer;font-size:12px">🧽 橡皮</button><button data-ltool="reset" class="ltool" style="flex:1;background:var(--faint);color:var(--dim);border:1px solid var(--border);border-radius:9px;padding:7px;cursor:pointer;font-size:12px">↺ 重置</button></div>';
+    var sliders = '<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-bottom:3px"><span>画笔硬度</span><span id="light-hard-v">柔</span></div><input type="range" id="light-hard" min="0" max="100" value="20" style="width:100%;accent-color:#ffd54d"></div><div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-bottom:3px"><span>光强度</span><span id="light-int-v">适中</span></div><input type="range" id="light-int" min="0" max="100" value="55" style="width:100%;accent-color:#ffd54d"></div><div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-bottom:3px"><span>冷暖</span><span id="light-warm-v">自然</span></div><input type="range" id="light-warm" min="-100" max="100" value="0" style="width:100%;accent-color:#ffd54d"></div>';
+    var btns = '<div style="display:flex;gap:8px"><button id="light-cancel" style="flex:1;background:var(--faint);color:var(--dim);border:1px solid var(--border);border-radius:11px;padding:11px;cursor:pointer;font-size:13px">取消</button><button id="light-apply" style="flex:1.5;background:linear-gradient(135deg,#3d78e0,#4d8af0);color:#fff;border:none;border-radius:11px;padding:11px;cursor:pointer;font-size:13.5px;font-weight:600">✓ 导出打光图</button></div>';
+    var sceneRow = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:11.5px;color:var(--dim)">场景贴合（光随表面弧度）</div><button id="light-scene" style="background:var(--faint);color:var(--dim);border:1px solid var(--border);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:12px">开启</button></div>';
+    var angRow = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span style="font-size:11.5px;color:var(--dim)">条纹旋转</span><input type="range" id="light-angle" min="0" max="360" value="0" style="flex:1;margin:0 10px;accent-color:#ffd54d"><span id="light-angle-v" style="font-size:11.5px;color:#ffd54d;min-width:34px;text-align:right">0°</span></div>';
+    var presetRow = '<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px"><div style="font-size:11px;color:var(--dim);margin-bottom:4px">📌 打光方案（共享）</div><div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><select id="light-preset-lib" style="flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:6px 8px;font-size:12px;outline:none"><option value="">— 打光方案 —</option></select><button id="light-preset-del" style="background:var(--faint);color:var(--danger);border:1px solid var(--border);border-radius:9px;padding:6px 8px;cursor:pointer;font-size:12px" title="删除选中的方案">🗑</button></div><div style="display:flex;gap:6px"><input id="light-preset-name" placeholder="方案名字（如：暖光左上特写）" style="flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:6px 8px;font-size:12px;outline:none"><button id="light-preset-save" style="background:linear-gradient(135deg,#3d78e0,#4d8af0);border:none;border-radius:9px;color:#fff;padding:6px 12px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap">💾保存方案</button></div></div>';
+    panel.innerHTML = hd + stage + modeRow + patRow + sceneRow + angRow + toolRow + sliders + btns + presetRow;
+    document.body.appendChild(panel);
+
+    // 面板拖动 + 缩放
+    var headEl = panel.querySelector('#light-panel-head');
+    headEl.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      var startX = e.clientX, startY = e.clientY;
+      var rect = panel.getBoundingClientRect();
+      var origLeft = rect.left, origTop = rect.top;
+      function mv(ev) {
+        panel.style.left = (origLeft + ev.clientX - startX) + 'px';
+        panel.style.top = (origTop + ev.clientY - startY) + 'px';
+        panel.style.right = 'auto';
+      }
+      function up() { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); }
+      document.addEventListener('mousemove', mv);
+      document.addEventListener('mouseup', up);
+    });
+    var resized = false;
+    panel.querySelector('#light-resize').addEventListener('click', function() {
+      resized = !resized;
+      panel.style.width = resized ? '620px' : '340px';
+    });
+
+    var canvas = panel.querySelector('#light-canvas');
+    var dot = panel.querySelector('#light-dot');
+    var dirEl = panel.querySelector('#light-dir');
+
+    var gl = canvas.getContext('webgl', { preserveDrawingBuffer: true });
+    if (!gl) { toast('此浏览器不支持 WebGL', 'err'); panel.remove(); return; }
+
+    function compile(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(s)); }
+      return s;
+    }
+    var vs = compile(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*0.5+0.5;gl_Position=vec4(a,0.0,1.0);}');
+    var fs = compile(gl.FRAGMENT_SHADER, [
+      'precision mediump float;',
+      'uniform sampler2D u_img;',
+      'uniform sampler2D u_mask;',
+      'uniform sampler2D u_depth;',
+      'uniform float u_depthOn;',
+      'uniform vec2 u_light;',
+      'uniform float u_int;',
+      'uniform float u_warm;',
+      'uniform int u_mode;',
+      'uniform int u_pattern;',
+      'uniform float u_rotate;',
+      'varying vec2 v;',
+      'void main(){',
+      '  vec2 uv=v;',
+      '  vec3 tex=texture2D(u_img,uv).rgb;',
+      '  vec2 d=uv-u_light;',
+      '  float dist=length(d);',
+      '  float light;',
+      '  if(u_mode==0){light=exp(-dist*dist*18.0);}',
+      '  else if(u_mode==1){light=exp(-dist*dist*5.0);}',
+      '  else{vec2 c=vec2(0.5);vec2 toL=u_light-c;float l=length(toL);vec2 ld=(l<0.001)?vec2(0.0,-1.0):(toL/l);float dp=dot(uv-c,ld);light=clamp(0.5+dp*1.1,0.0,1.0);}',
+      '  float pat=1.0;',
+      '  if(u_pattern==1){float ang=u_rotate*0.0174533;float cr=cos(ang);float sr=sin(ang);float cx=(uv.x-0.5)*cr+(uv.y-0.5)*sr;pat=0.45+0.55*sin(cx*9.0*6.28318);}',
+      '  else if(u_pattern==2){float ang=u_rotate*0.0174533;float cr=cos(ang);float sr=sin(ang);float cx2=(uv.x-0.5)*cr+(uv.y-0.5)*sr;float cy2=-(uv.x-0.5)*sr+(uv.y-0.5)*cr;float gx=0.5+0.5*sin(cx2*16.0);float gy=0.5+0.5*sin(cy2*16.0);pat=gx*gy;}',
+      '  light*=pat;',
+      '  if(u_depthOn>0.5){vec3 nrm=texture2D(u_depth,uv).rgb*2.0-1.0;vec2 ld2=u_light-vec2(0.5);float ll=length(ld2);vec2 ld=(ll<0.001)?vec2(0.0,-1.0):(ld2/ll);float lam=max(0.0,dot(nrm.xy,ld));light*=0.45+0.55*lam;}',
+      '  float m=texture2D(u_mask,uv).r;',
+      '  vec3 c=tex*(1.0+light*u_int*1.5*m);',
+      '  if(u_warm>0.0){c=mix(c,c*vec3(1.14,1.06,0.90),u_warm*0.85*m);}',
+      '  else{c=mix(c,c*vec3(0.90,0.96,1.12),-u_warm*0.85*m);}',
+      '  gl_FragColor=vec4(c,1.0);',
+      '}'
+    ].join('\n'));
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { throw new Error(gl.getProgramInfoLog(prog)); }
+    gl.useProgram(prog);
+
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    var aLoc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(aLoc);
+    gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+
+    var tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    var maskCanvas = document.createElement('canvas');
+    maskCanvas.width = PREV_W; maskCanvas.height = PREV_H;
+    var mctx = maskCanvas.getContext('2d');
+    mctx.fillStyle = '#fff';
+    mctx.fillRect(0, 0, PREV_W, PREV_H);
+    var maskTex = gl.createTexture();
+    function uploadMask() {
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, maskTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maskCanvas);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+    }
+    uploadMask();
+
+    var uLight = gl.getUniformLocation(prog, 'u_light');
+    var uInt = gl.getUniformLocation(prog, 'u_int');
+    var uWarm = gl.getUniformLocation(prog, 'u_warm');
+    var uMode = gl.getUniformLocation(prog, 'u_mode');
+    var uPattern = gl.getUniformLocation(prog, 'u_pattern');
+    var uRotate = gl.getUniformLocation(prog, 'u_rotate');
+    var uImg = gl.getUniformLocation(prog, 'u_img');
+    var uMask = gl.getUniformLocation(prog, 'u_mask');
+    gl.uniform1i(uImg, 0);
+    gl.uniform1i(uMask, 1);
+    var uDepth = gl.getUniformLocation(prog, 'u_depth');
+    var uDepthOn = gl.getUniformLocation(prog, 'u_depthOn');
+    gl.uniform1i(uDepth, 2);
+    var depthTex = gl.createTexture();
+    var depthOn = 0.0;
+
+    var lightX = 0.5, lightY = 0.18;
+    function curInt() { return parseInt(panel.querySelector('#light-int').value, 10) / 100; }
+    function curWarm() { return parseInt(panel.querySelector('#light-warm').value, 10) / 100; }
+    function curMode() { return parseInt(panel.querySelector('#light-mode').value, 10); }
+    function curPattern() { return parseInt(panel.querySelector('#light-pattern').value, 10); }
+    function curHard() { return parseInt(panel.querySelector('#light-hard').value, 10) / 100; }
+    function curRotate() { return parseInt(panel.querySelector('#light-angle').value, 10); }
+
+    function render() {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uLight, lightX, lightY);
+      gl.uniform1f(uInt, curInt());
+      gl.uniform1f(uWarm, curWarm());
+      gl.uniform1i(uMode, curMode());
+      gl.uniform1i(uPattern, curPattern());
+      gl.uniform1f(uRotate, curRotate());
+      gl.uniform1f(uDepthOn, depthOn);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    function dirFromPos(fx, fy) {
+      var dx = fx - 0.5, dy = fy - 0.5;
+      var h = dx < -0.16 ? '左' : (dx > 0.16 ? '右' : '');
+      var v = dy < -0.16 ? '上' : (dy > 0.16 ? '下' : '');
+      if (v && h) return v + h + '角';
+      if (v === '上') return '正上方';
+      if (v === '下') return '正下方';
+      if (h === '左') return '正左侧';
+      if (h === '右') return '正右侧';
+      return '正前方';
+    }
+    function updateDot() {
+      dot.style.left = (lightX * 100) + '%';
+      dot.style.top = (lightY * 100) + '%';
+      var ang = Math.round(Math.atan2(-(lightY - 0.5), lightX - 0.5) * 180 / Math.PI);
+      if (ang < 0) ang += 360;
+      dirEl.textContent = dirFromPos(lightX, lightY) + ' ' + ang + '°';
+    }
+
+    var tool = 'move';
+    var dragging = false;
+
+    function evtToCanvas(e) {
+      var r = canvas.getBoundingClientRect();
+      return {
+        fx: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
+        fy: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)),
+        px: (e.clientX - r.left) * (PREV_W / r.width),
+        py: (e.clientY - r.top) * (PREV_H / r.height)
+      };
+    }
+    function paintMask(e) {
+      var p = evtToCanvas(e);
+      var radius = 26;
+      var hard = curHard();
+      var color = tool === 'erase' ? 'rgba(0,0,0,1)' : 'rgba(255,255,255,1)';
+      mctx.globalCompositeOperation = 'source-over';
+      if (hard >= 0.92) {
+        mctx.fillStyle = color;
+        mctx.beginPath(); mctx.arc(p.px, p.py, radius, 0, Math.PI * 2); mctx.fill();
+      } else {
+        var inner = Math.max(0.02, hard);
+        var g = mctx.createRadialGradient(p.px, p.py, 0, p.px, p.py, radius);
+        g.addColorStop(0, color);
+        g.addColorStop(inner, color);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        mctx.fillStyle = g;
+        mctx.beginPath(); mctx.arc(p.px, p.py, radius, 0, Math.PI * 2); mctx.fill();
+      }
+      uploadMask();
+      render();
+    }
+    // 光源自由拖动；条纹旋转由 light-angle 滑杆控制
+    canvas.addEventListener('mousedown', function(e) {
+      dragging = true;
+      if (tool === 'move') { var p = evtToCanvas(e); lightX = p.fx; lightY = p.fy; updateDot(); render(); }
+      else { paintMask(e); }
+      e.preventDefault();
+    });
+    canvas.addEventListener('mousemove', function(e) {
+      if (!dragging) return;
+      if (tool === 'move') { var p = evtToCanvas(e); lightX = p.fx; lightY = p.fy; updateDot(); render(); }
+      else { paintMask(e); }
+    });
+    document.addEventListener('mouseup', function() { dragging = false; });
+    panel.querySelector('#light-angle').addEventListener('input', function() {
+      var v = parseInt(this.value, 10);
+      panel.querySelector('#light-angle-v').textContent = v + '°';
+      render();
+    });
+
+    panel.querySelectorAll('.ltool').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var t = btn.getAttribute('data-ltool');
+        if (t === 'reset') {
+          mctx.fillStyle = '#fff'; mctx.fillRect(0, 0, PREV_W, PREV_H);
+          uploadMask(); render();
+          toast('蒙版已重置', 'ok');
+          return;
+        }
+        tool = (t === 'erase') ? 'erase' : 'brush';
+        panel.querySelectorAll('.ltool').forEach(function(b2) {
+          var on = (b2 === btn);
+          b2.style.background = on ? 'var(--accent2)' : 'var(--faint)';
+          b2.style.color = on ? '#6ba3f7' : (b2.getAttribute('data-ltool') === 'reset' ? 'var(--dim)' : 'var(--text)');
+          b2.style.borderColor = on ? 'rgba(77,138,240,.3)' : 'var(--border)';
+        });
+      });
+    });
+
+    panel.querySelector('#light-mode').addEventListener('change', render);
+    panel.querySelector('#light-pattern').addEventListener('change', render);
+
+    // 场景贴合：调用后端深度估计，光随远近衰减
+    function imageToDataUrl(url) {
+      return new Promise(function(resolve, reject) {
+        if (url.indexOf('data:') === 0) { resolve(url); return; }
+        var target = (url.indexOf('http') === 0) ? ('/proxy?url=' + encodeURIComponent(url)) : url;
+        fetch(target).then(function(r) { return r.blob(); }).then(function(blob) {
+          var fr = new FileReader();
+          fr.onload = function() { resolve(fr.result); };
+          fr.onerror = function() { reject(new Error('read failed')); };
+          fr.readAsDataURL(blob);
+        }).catch(reject);
+      });
+    }
+    var sceneBtn = panel.querySelector('#light-scene');
+    sceneBtn.addEventListener('click', function() {
+      if (depthOn > 0.5) {
+        depthOn = 0.0;
+        sceneBtn.textContent = '开启';
+        sceneBtn.style.background = 'var(--faint)';
+        sceneBtn.style.color = 'var(--dim)';
+        render();
+        toast('已关闭场景贴合', 'ok');
+        return;
+      }
+      sceneBtn.textContent = '分析中…';
+      sceneBtn.disabled = true;
+      imageToDataUrl(img.url).then(function(dataUrl) {
+        return fetch('/depth-estimate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl }) }).then(function(r) { return r.json(); });
+      }).then(function(d) {
+        if (!d.success) throw new Error(d.error || '失败');
+        var dimg = new Image();
+        dimg.onload = function() {
+          gl.activeTexture(gl.TEXTURE2);
+          gl.bindTexture(gl.TEXTURE_2D, depthTex);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, dimg);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          depthOn = 1.0;
+          sceneBtn.textContent = '关闭';
+          sceneBtn.style.background = 'var(--accent2)';
+          sceneBtn.style.color = '#6ba3f7';
+          sceneBtn.disabled = false;
+          render();
+          toast('场景法线已分析，光会贴合表面弧度 ✅', 'ok');
+        };
+        dimg.src = d.depth;
+      }).catch(function(e) {
+        sceneBtn.textContent = '开启';
+        sceneBtn.disabled = false;
+        toast('场景分析失败: ' + (e && e.message), 'err');
+      });
+    });
+    panel.querySelector('#light-hard').addEventListener('input', function() {
+      var v = parseInt(this.value, 10);
+      panel.querySelector('#light-hard-v').textContent = v < 33 ? '柔' : (v < 67 ? '中' : '硬');
+    });
+    panel.querySelector('#light-int').addEventListener('input', function() {
+      var v = parseInt(this.value, 10);
+      panel.querySelector('#light-int-v').textContent = v < 33 ? '柔和' : (v < 67 ? '适中' : '强烈');
+      render();
+    });
+    panel.querySelector('#light-warm').addEventListener('input', function() {
+      var v = parseInt(this.value, 10);
+      panel.querySelector('#light-warm-v').textContent = v < -33 ? '冷调' : (v > 33 ? '暖调' : '自然');
+      render();
+    });
+
+    panel.querySelector('[data-light-close]').addEventListener('click', function(){ panel.remove(); });
+    panel.querySelector('#light-cancel').addEventListener('click', function(){ panel.remove(); });
+    panel.querySelector('#light-apply').addEventListener('click', function() {
+      var fullW = image.naturalWidth, fullH = image.naturalHeight;
+      var scale = Math.min(1, 2048 / Math.max(fullW, fullH));
+      var outW = Math.round(fullW * scale), outH = Math.round(fullH * scale);
+      canvas.width = outW; canvas.height = outH;
+      gl.viewport(0, 0, outW, outH);
+      render();
+      var dataUrl = canvas.toDataURL('image/png');
+      canvas.width = PREV_W; canvas.height = PREV_H;
+      gl.viewport(0, 0, PREV_W, PREV_H);
+      render();
+      panel.remove();
+      addImage(img.x + img.w + 240, img.y + 60, dataUrl, '打光', 'done');
+      toast('已导出打光图 ✅', 'ok');
+    });
+
+    // 打光方案（服务端共享）：加载/套用/保存/删除
+    var _lightPresets = [];
+    function lightPresetLoad() {
+      fetch('/presets?type=light').then(function (r) { return r.json(); }).then(function (d) {
+        _lightPresets = (d && d.presets) || [];
+        var sel = panel.querySelector('#light-preset-lib');
+        if (!sel) return;
+        sel.innerHTML = '<option value="">— 打光方案 —</option>';
+        _lightPresets.forEach(function (p) {
+          var o = document.createElement('option');
+          o.value = p.name; o.textContent = p.name;
+          sel.appendChild(o);
+        });
+      }).catch(function () {});
+    }
+    function lightPresetApply() {
+      var sel = panel.querySelector('#light-preset-lib');
+      var name = sel && sel.value;
+      if (!name) return;
+      for (var i = 0; i < _lightPresets.length; i++) {
+        if (_lightPresets[i].name === name) {
+          var c = _lightPresets[i].config || {};
+          panel.querySelector('#light-mode').value = String(c.mode != null ? c.mode : 1);
+          panel.querySelector('#light-pattern').value = String(c.pattern != null ? c.pattern : 0);
+          panel.querySelector('#light-hard').value = c.hard != null ? c.hard : 20;
+          panel.querySelector('#light-int').value = c.int != null ? c.int : 55;
+          panel.querySelector('#light-warm').value = c.warm != null ? c.warm : 0;
+          panel.querySelector('#light-angle').value = c.angle != null ? c.angle : 0;
+          lightX = (c.lx != null) ? c.lx : 0.5;
+          lightY = (c.ly != null) ? c.ly : 0.18;
+          var hv = parseInt(panel.querySelector('#light-hard').value, 10);
+          var iv = parseInt(panel.querySelector('#light-int').value, 10);
+          var wv = parseInt(panel.querySelector('#light-warm').value, 10);
+          panel.querySelector('#light-hard-v').textContent = hv < 33 ? '柔' : (hv < 67 ? '中' : '硬');
+          panel.querySelector('#light-int-v').textContent = iv < 33 ? '柔和' : (iv < 67 ? '适中' : '强烈');
+          panel.querySelector('#light-warm-v').textContent = wv < -33 ? '冷调' : (wv > 33 ? '暖调' : '自然');
+          panel.querySelector('#light-angle-v').textContent = panel.querySelector('#light-angle').value + '°';
+          updateDot(); render();
+          toast('已套用打光方案：' + name, 'ok');
+          return;
+        }
+      }
+    }
+    function lightPresetSave() {
+      var name = (panel.querySelector('#light-preset-name').value || '').trim();
+      if (!name) { toast('先给方案起个名字', 'err'); return; }
+      var config = {
+        mode: curMode(), pattern: curPattern(),
+        hard: parseInt(panel.querySelector('#light-hard').value, 10),
+        int: parseInt(panel.querySelector('#light-int').value, 10),
+        warm: parseInt(panel.querySelector('#light-warm').value, 10),
+        angle: parseInt(panel.querySelector('#light-angle').value, 10),
+        lx: lightX, ly: lightY
+      };
+      fetch('/preset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'light', name: name, config: config }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.success) { toast('已保存打光方案：' + name, 'ok'); lightPresetLoad(); }
+          else { toast('保存失败：' + ((d && d.error) || '未知'), 'err'); }
+        }).catch(function () { toast('保存失败（网络）', 'err'); });
+    }
+    function lightPresetDelete() {
+      var sel = panel.querySelector('#light-preset-lib');
+      var name = sel && sel.value;
+      if (!name) { toast('先在下拉里选一个要删的方案', 'err'); return; }
+      fetch('/preset?type=light&name=' + encodeURIComponent(name), { method: 'DELETE' })
+        .then(function (r) { return r.json(); })
+        .then(function () { toast('已删除：' + name, 'ok'); lightPresetLoad(); })
+        .catch(function () { toast('删除失败（网络）', 'err'); });
+    }
+    panel.querySelector('#light-preset-lib').addEventListener('change', lightPresetApply);
+    panel.querySelector('#light-preset-save').addEventListener('click', lightPresetSave);
+    panel.querySelector('#light-preset-del').addEventListener('click', lightPresetDelete);
+    lightPresetLoad();
+
+    gl.viewport(0, 0, PREV_W, PREV_H);
+    updateDot();
+    render();
+  }
+
+  injectLightButton();
+})();
+
+/* ===== [新增 2026-12-01] 材质库：团队共用产品材质，生图一键套用 =====
+     后端 /material 接口存材质（名称+描述+实拍特写图）。生图面板加"材质"下拉，
+     选中材质：描述写进提示词；文生图时特写图转 dataURL 加进参考图当风格参考。 */
+  (function(){
+    var _MATS = [];
+
+    function escTxt(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function getSelectedMat() {
+      var sel = document.getElementById('gen-material');
+      if (!sel || !sel.value) return null;
+      for (var i=0;i<_MATS.length;i++) if (_MATS[i].id === sel.value) return _MATS[i];
+      return null;
+    }
+
+    function matImgToDataUrl(url) {
+      return fetch(url).then(function(r){ return r.blob(); }).then(function(b){
+        return new Promise(function(res){
+          var fr = new FileReader();
+          fr.onload = function(){ res(fr.result); };
+          fr.onerror = function(){ res(null); };
+          fr.readAsDataURL(b);
+        });
+      }).catch(function(){ return null; });
+    }
+
+    function loadMaterials() {
+      fetch('/material').then(function(r){ return r.json(); }).then(function(d){
+        _MATS = (d && d.materials) || [];
+        var sel = document.getElementById('gen-material');
+        if (!sel) return;
+        var cur = sel.value;
+        sel.innerHTML = '<option value="">无（不用材质）</option>' +
+          _MATS.map(function(m){ return '<option value="' + m.id + '">' + escTxt(m.name) + '</option>'; }).join('');
+        if (cur) { try { sel.value = cur; } catch(e){} }
+        updateMatHint();
+      }).catch(function(){});
+    }
+
+    function updateMatHint() {
+      var hint = document.getElementById('mat-hint');
+      if (!hint) return;
+      var m = getSelectedMat();
+      if (!m) { hint.style.display = 'none'; hint.innerHTML = ''; return; }
+      hint.style.display = '';
+      var imgs = (m.imgs||[]).map(function(u){ return '<img src="'+u+'" style="width:46px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">'; }).join('');
+      hint.innerHTML = (m.desc ? '<div style="font-size:11px;color:var(--dim);margin:2px 0 6px">' + escTxt(m.desc) + '</div>' : '') +
+        (imgs ? '<div style="display:flex;gap:6px;flex-wrap:wrap">' + imgs + '</div>' : '');
+    }
+
+    function injectMaterialRow() {
+      var gp = document.getElementById('gen-panel');
+      if (!gp || document.getElementById('mat-row')) return;
+      var ratioSel = document.getElementById('gen-ratio');
+      var ratioRow = ratioSel ? ratioSel.closest('.row') : null;
+      var row = document.createElement('div');
+      row.className = 'row';
+      row.id = 'mat-row';
+      row.innerHTML = '<label>材质</label>' +
+        '<select id="gen-material" style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;font-size:13px;outline:none">' +
+        '<option value="">无（不用材质）</option></select>';
+      if (ratioRow) ratioRow.insertAdjacentElement('beforebegin', row); else gp.appendChild(row);
+      var hint = document.createElement('div');
+      hint.id = 'mat-hint';
+      hint.style.cssText = 'font-size:11px;color:var(--dim);display:none;margin-top:-2px';
+      row.insertAdjacentElement('afterend', hint);
+      document.getElementById('gen-material').addEventListener('change', updateMatHint);
+      loadMaterials();
+    }
+
+    // 包装 generate：套用材质（描述进提示词 + 文生图时特写图进参考图）
+    var _matOrigGenerate = generate;
+    generate = async function() {
+      var m = getSelectedMat();
+      if (m) {
+        var mdlSel = document.getElementById('gen-model');
+        var mdl = mdlSel ? mdlSel.value : '';
+        var isImg2img = mdl.indexOf('img2img') !== -1;
+        var ptEl = document.getElementById('gen-prompt');
+        if (m.desc && ptEl) {
+          var cur = ptEl.value || '';
+          if (cur.indexOf(m.desc) === -1) {
+            ptEl.value = cur + (cur.trim() ? '\n\n【产品材质】' : '【产品材质】') + m.desc;
+          }
+        }
+        if (!isImg2img && m.imgs && m.imgs.length && typeof addRefUrl === 'function') {
+          try {
+            var urls = await Promise.all(m.imgs.map(matImgToDataUrl));
+            urls.forEach(function(u){ if (u) addRefUrl(u); });
+          } catch(e) {}
+        }
+      }
+      return _matOrigGenerate();
+    };
+    if (window.A) window.A.generate = generate;
+
+    injectMaterialRow();
+    setInterval(loadMaterials, 30000);
+  })();
+
+/* ===== [新增 2026-12-02] 豆包 Seedream 5.5 洗图（场景）面板 =====
+ * 需求：3D渲染图 → 保持地毯/地垫产品不变 → 周围场景重绘成真实实拍质感
+ * 交互：和 AI 生图一样，双击画布上的图添加为原图（复用 refs），去掉场景参考栏，
+ *       加「分析场景」AI（豆包 vision 分析原图 → 生成场景提示词）。
+ * 插入位置：主 IIFE 内部，闭包访问 getRefs/addImage/renderNode/toast/screenToWorld/refUrlToDataUrl
+ */
+(function () {
+  if (window.__doubao_wash_scene_installed) return;
+  window.__doubao_wash_scene_installed = true;
+
+  var WASH_KEY = '__DOUBAO55_KEY__';
+  var WASH_URL = 'https://ark.cn-beijing.volces.com/api/v3/images/generations';
+  var WASH_MODEL = 'doubao-seedream-5-5-261028';
+
+  var RATIO_PX = {
+    '1:1': '2048x2048', '3:4': '1776x2368', '4:3': '2368x1776',
+    '9:16': '1584x2816', '16:9': '2816x1584', '3:2': '2496x1664',
+    '2:3': '1664x2496', '21:9': '3136x1344'
+  };
+
+  // 预设提示词：全是「编辑指令」写法 —— 锁死全部物品，只提升材质，不加任何东西
+  var PRESETS = [
+    { t: '✨ 材质提升', p: '保持原图的所有物品、物体、家具、布局、构图、位置、大小完全不变，不要新增、删除、移动、替换任何物品或元素，只把整张图的材质质感从3D渲染效果提升成真实实拍质感：真实的材质肌理、自然柔和的光影、细腻的细节层次，整体像真实相机实拍照片。绝不添加任何原本不存在的物体。' },
+    { t: '🪵 材质+光影', p: '保持原图所有物品和布局完全不变，不要新增删除移动任何物体，只提升材质和光影的真实感：真实材质纹理、自然光照方向、柔和阴影、真实反射，像实拍照片。' },
+    { t: '📷 写实摄影', p: '保持原图所有物品、构图、位置完全不变，不要新增任何物体，只把画面提升成写实摄影质感：真实材质细节、物理级光照、细腻颗粒、自然景深，像真实相机实拍。' }
+  ];
+
+  var PANEL_HTML = '' +
+    '<div id="db-wash-panel" style="position:fixed;top:70px;right:16px;z-index:500;width:480px;max-width:94vw;max-height:86vh;overflow:auto;display:none;background:var(--bg,#161b2e);border:1px solid var(--border,#2a3350);border-radius:14px;padding:18px;color:var(--text,#e8ecf5);box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+        '<div id="db-wash-title" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;cursor:move;user-select:none">' +
+          '<h3 style="margin:0;font-size:16px;pointer-events:none">🫘 豆包洗图（场景）</h3>' +
+          '<button id="db-wash-close" style="background:none;border:none;color:var(--dim,#8a93a8);font-size:20px;cursor:pointer;line-height:1">×</button>' +
+        '</div>' +
+        '<div style="font-size:12px;color:var(--dim,#8a93a8);margin-bottom:10px">双击画布上的图，添加为洗图原图（第一张用于分析场景）</div>' +
+        '<div id="db-wash-refs" style="display:flex;flex-wrap:wrap;gap:6px;min-height:52px;border:1px dashed var(--border,#2a3350);border-radius:8px;padding:8px;margin-bottom:10px"></div>' +
+        '<button id="db-analyze" style="width:100%;background:linear-gradient(135deg,#3d78e0,#4d8af0);border:none;border-radius:8px;color:#fff;padding:9px;cursor:pointer;font-size:13px;font-weight:600;margin-bottom:10px">🔍 分析场景（AI 识别场景生成提示词）</button>' +
+        '<textarea id="db-prompt" style="width:100%;box-sizing:border-box;min-height:72px;background:var(--bg,#12162a);border:1px solid var(--border,#2a3350);border-radius:8px;color:var(--text,#e8ecf5);padding:10px;font-size:13px;resize:vertical">' + PRESETS[0].p + '</textarea>' +
+        '<div id="db-presets" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>' +
+        '<div style="display:flex;gap:6px;margin:4px 0;align-items:center">' +
+          '<select id="db-style-lib" style="flex:1;background:var(--bg,#12162a);border:1px solid var(--border,#2a3350);border-radius:6px;color:var(--text,#e8ecf5);padding:6px;font-size:12px"><option value="">— 风格库（共享）—</option></select>' +
+          '<button id="db-style-del" style="background:var(--card,#1c2338);border:1px solid var(--border,#2a3350);border-radius:6px;color:var(--danger);padding:6px 9px;cursor:pointer;font-size:12px" title="删除选中的风格">🗑</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;margin:4px 0 8px">' +
+          '<input id="db-style-name" placeholder="风格名字（如：暖木轻奢）" style="flex:1;background:var(--bg,#12162a);border:1px solid var(--border,#2a3350);border-radius:6px;color:var(--text,#e8ecf5);padding:6px;font-size:12px">' +
+          '<button id="db-style-save" style="background:linear-gradient(135deg,#3d78e0,#4d8af0);border:none;border-radius:6px;color:#fff;padding:6px 12px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap">💾保存风格</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:12px;margin:10px 0">' +
+          '<div style="flex:1"><label style="font-size:12px;color:var(--dim,#8a93a8)">分辨率</label>' +
+            '<select id="db-size" style="width:100%;background:var(--bg,#12162a);border:1px solid var(--border,#2a3350);border-radius:6px;color:var(--text,#e8ecf5);padding:6px;margin-top:2px">' +
+              '<option value="1K">1K</option><option value="1.5K">1.5K</option><option value="2K" selected>2K</option>' +
+            '</select></div>' +
+          '<div style="flex:1"><label style="font-size:12px;color:var(--dim,#8a93a8)">比例</label>' +
+            '<select id="db-ratio" style="width:100%;background:var(--bg,#12162a);border:1px solid var(--border,#2a3350);border-radius:6px;color:var(--text,#e8ecf5);padding:6px;margin-top:2px">' +
+              '<option value="">跟随原图</option><option value="1:1">1:1</option><option value="3:4">3:4</option><option value="4:3">4:3</option>' +
+              '<option value="9:16">9:16</option><option value="16:9">16:9</option><option value="3:2">3:2</option><option value="2:3">2:3</option>' +
+            '</select></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;margin-top:14px">' +
+          '<button id="db-cancel" style="flex:1;background:var(--card,#1c2338);border:1px solid var(--border,#2a3350);border-radius:8px;color:var(--text,#e8ecf5);padding:10px;cursor:pointer">取消</button>' +
+          '<button id="db-go" style="flex:1.4;background:linear-gradient(135deg,#3d78e0,#4d8af0);border:none;border-radius:8px;color:#fff;padding:10px;cursor:pointer;font-weight:600">🫘 开始洗图</button>' +
+        '</div>' +
+    '</div>';
+
+  var panelHost = document.createElement('div');
+  panelHost.innerHTML = PANEL_HTML;
+  document.body.appendChild(panelHost.firstElementChild);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var panelEl = $('db-wash-panel');
+
+  // 预设按钮
+  var presetBox = $('db-presets');
+  PRESETS.forEach(function (pr) {
+    var b = document.createElement('button');
+    b.textContent = pr.t;
+    b.style.cssText = 'background:var(--card,#1c2338);border:1px solid var(--border,#2a3350);border-radius:14px;color:var(--text,#e8ecf5);padding:4px 10px;font-size:12px;cursor:pointer';
+    b.onclick = function () { $('db-prompt').value = pr.p; };
+    presetBox.appendChild(b);
+  });
+
+  // 原图显示区（读 getRefs，双击画布图会自动 addRefUrl 进 refs）
+  function renderWashRefs() {
+    var box = $('db-wash-refs');
+    if (!box) return;
+    var refs = (typeof getRefs === 'function') ? getRefs() : [];
+    if (!refs.length) {
+      box.innerHTML = '<div style="font-size:12px;color:var(--dim,#8a93a8);width:100%;text-align:center;padding:6px 0">还没有原图，去双击画布上的图</div>';
+      return;
+    }
+    box.innerHTML = '';
+    refs.forEach(function (u, i) {
+      var w = document.createElement('div');
+      w.style.cssText = 'position:relative;width:64px;height:64px';
+      w.innerHTML = '<img src="' + u + '" style="width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--border,#2a3350)">' +
+        (i === 0 ? '<span style="position:absolute;top:-5px;left:-5px;background:#4d8af0;color:#fff;border-radius:8px;font-size:10px;padding:1px 5px">原图</span>' : '');
+      box.appendChild(w);
+    });
+  }
+
+  // 监听 refs 变化（双击画布图 → addRefUrl → 自动同步到洗图面板）
+  function watchRefs() {
+    if (window.__wash_refs_observer) return;
+    var refsEl = document.getElementById('refs');
+    if (!refsEl) return;
+    try {
+      window.__wash_refs_observer = new MutationObserver(function () {
+        if (panelEl.style.display !== 'none') renderWashRefs();
+      });
+      window.__wash_refs_observer.observe(refsEl, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  // 参考图统一转 base64 data URL
+  function toDataUrl(ref) {
+    return new Promise(function (resolve) {
+      if (!ref) return resolve(null);
+      if (ref.indexOf('data:') === 0) return resolve(ref);
+      if (ref.indexOf('http') === 0) {
+        refUrlToDataUrl(ref).then(resolve).catch(function () {
+          fetch(ref).then(function (r) { return r.blob(); }).then(function (b) {
+            var fr = new FileReader(); fr.onload = function () { resolve(fr.result); }; fr.onerror = function () { resolve(null); }; fr.readAsDataURL(b);
+          }).catch(function () { resolve(null); });
+        });
+        return;
+      }
+      refUrlToDataUrl(location.origin + ref).then(resolve).catch(function () { resolve(null); });
+    });
+  }
+
+  // 分析场景：豆包 vision 识别场景 → 生成场景提示词 → 拼成洗图提示词
+  // 压缩图片（分析场景用，避免大图 base64 过大导致豆包识图接口卡死）
+  function compressForAnalyze(dataUrl) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || 0, h = img.naturalHeight || 0;
+          if (!w || !h) { resolve(dataUrl); return; }
+          var MAX = 1024;
+          if (w > MAX || h > MAX) {
+            var r = Math.min(MAX / w, MAX / h);
+            w = Math.round(w * r); h = Math.round(h * r);
+          }
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.75));
+        } catch (e) { resolve(dataUrl); }
+      };
+      img.onerror = function () { resolve(dataUrl); };
+      img.src = dataUrl;
+    });
+  }
+
+  // 轮询分析结果（反代超时短，后端已改异步）
+  function pollAnalyzeJob(jobId) {
+    return new Promise(function (resolve, reject) {
+      var attempts = 0;
+      function check() {
+        if (attempts++ > 60) { reject(new Error('分析超时')); return; }
+        fetch('/analyze-scene-result?jobId=' + encodeURIComponent(jobId))
+          .then(function (r) { return r.json(); })
+          .then(function (job) {
+            if (job.status === 'done') { resolve(job.scene_prompt); }
+            else if (job.status === 'error') { reject(new Error(job.error || '分析失败')); }
+            else { setTimeout(check, 2000); }
+          })
+          .catch(function () { setTimeout(check, 2000); });
+      }
+      check();
+    });
+  }
+
+  function analyzeScene() {
+    var refs = (typeof getRefs === 'function') ? getRefs() : [];
+    if (!refs.length) { toast('请先双击画布上的图添加原图', 'err'); return; }
+    var btn = $('db-analyze');
+    btn.disabled = true; btn.textContent = '🔍 分析场景中...';
+    toDataUrl(refs[0]).then(function (dataUrl) {
+      if (!dataUrl || dataUrl.indexOf('data:') !== 0) throw new Error('图片读取失败');
+      return compressForAnalyze(dataUrl).then(function (compressed) {
+        var b64 = (compressed || dataUrl).split(',')[1] || '';
+        return fetch('/analyze-scene', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image_b64: b64 })
+        }).then(function (r) { return r.json(); });
+      });
+    }).then(function (d) {
+      if (!d || !d.jobId) throw new Error((d && d.error) || '提交失败');
+      return pollAnalyzeJob(d.jobId);
+    }).then(function (scene) {
+      btn.disabled = false; btn.textContent = '🔍 分析场景（AI 识别场景生成提示词）';
+      var pt = '保持原图的所有物品、物体、家具、布局、构图、位置、大小完全不变，不要新增、删除、移动任何物品，只把整张图的材质质感从3D渲染效果提升成真实实拍质感。材质与光线要求：' + scene + '。绝不添加任何原本不存在的物体。';
+      $('db-prompt').value = pt;
+      toast('已分析场景并填入提示词', 'ok');
+    }).catch(function (e) {
+      btn.disabled = false; btn.textContent = '🔍 分析场景（AI 识别场景生成提示词）';
+      toast('分析出错: ' + ((e && e.message) || e), 'err');
+    });
+  }
+
+  // 根据原图宽高比，映射到豆包5.5最接近的精确像素
+  function closestRatioSize(w, h) {
+    var t = w / h;
+    var keys = Object.keys(RATIO_PX);
+    var best = '1:1', bestDiff = Infinity;
+    for (var i = 0; i < keys.length; i++) {
+      var parts = keys[i].split(':');
+      var r = parseFloat(parts[0]) / parseFloat(parts[1]);
+      var d = Math.abs(r - t);
+      if (d < bestDiff) { bestDiff = d; best = keys[i]; }
+    }
+    return RATIO_PX[best];
+  }
+  function resolveSize(ratio, sz, firstImg) {
+    if (ratio && RATIO_PX[ratio]) return Promise.resolve(RATIO_PX[ratio]);
+    if (!firstImg || firstImg.indexOf('data:') !== 0) return Promise.resolve(sz);
+    return new Promise(function (res) {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) { res(sz); return; }
+        res(closestRatioSize(w, h));
+      };
+      img.onerror = function () { res(sz); };
+      img.src = firstImg;
+    });
+  }
+
+  function submitWash() {
+    var refs = (typeof getRefs === 'function') ? getRefs() : [];
+    if (!refs.length) { toast('请先双击画布上的图添加原图', 'err'); return; }
+    var pt = $('db-prompt').value.trim();
+    if (!pt) { toast('请输入提示词', 'err'); return; }
+
+    var sz = $('db-size').value;
+    var ratio = $('db-ratio').value;
+
+    var btn = $('db-go');
+    btn.disabled = true; btn.textContent = '洗图中...';
+
+    var center = screenToWorld(window.innerWidth / 2, window.innerHeight / 2);
+    var ph = addImage(center.x, center.y,
+      'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect fill="#16213e" width="400" height="300" rx="8"/><text fill="#888" font-family="sans-serif" font-size="14" text-anchor="middle" x="200" y="140">🫘 洗图中...</text></svg>'),
+      pt.substring(0, 24), 'generating');
+
+    closeWash();
+
+    Promise.all(refs.map(toDataUrl)).then(function (imgs) {
+      imgs = imgs.filter(function (u) { return u && u.indexOf('data:') === 0; });
+
+      return resolveSize(ratio, sz, imgs[0]).then(function (finalSize) {
+        var body = {
+          model: WASH_MODEL,
+          prompt: pt,
+          output_format: 'png',
+          watermark: false,
+          size: finalSize,
+          image: imgs.slice(0, 10)
+        };
+
+        var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 150000) : null;
+        return fetch(WASH_URL, {
+          method: 'POST',
+          signal: ctrl ? ctrl.signal : undefined,
+          headers: { 'Authorization': 'Bearer ' + WASH_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        }).then(function (r) { return r.json(); }).finally(function () { if (timer) clearTimeout(timer); });
+      });
+    }).then(function (d) {
+      btn.disabled = false; btn.textContent = '🫘 开始洗图';
+
+      var results = [];
+      if (d && d.data && d.data.length) {
+        results = d.data.filter(function (x) { return x && (x.url || x.b64_json); });
+      }
+      if (!results.length) {
+        removeNode(ph.id);
+        var em = (d && d.error && d.error.message) ? d.error.message : (d ? JSON.stringify(d).substring(0, 160) : '空响应');
+        toast('豆包洗图失败: ' + em, 'err');
+        return;
+      }
+
+      removeNode(ph.id);
+      results.sort(function (a, b) { return (a.z_index || 0) - (b.z_index || 0); });
+
+      var total = results.length;
+      results.forEach(function (r, i) {
+        var rawUrl = r.url || ('data:image/png;base64,' + r.b64_json);
+        // 豆包图 URL 不支持 CORS，addImage 内 crossOrigin 读不到尺寸会压扁；
+        // 展示用同源 /proxy 代理 URL（crossOrigin 能读真实宽高），节点保存原始 url。
+        var displayUrl = (rawUrl.indexOf('http') === 0) ? ('/proxy?url=' + encodeURIComponent(rawUrl)) : rawUrl;
+        var ox = (i - (total - 1) / 2) * 460;
+        var oy = (i % 2 === 0 ? 0 : 340);
+        var node = addImage(center.x + ox, center.y + oy, displayUrl, pt.substring(0, 24) + (total > 1 ? ' (' + (i + 1) + '/' + total + ')' : ''), 'done');
+        node.url = rawUrl;
+        if (r.name) { node.label = (r.name || '图层') + (total > 1 ? ' (' + (i + 1) + '/' + total + ')' : ''); renderNode(node); }
+        // 双保险：无 crossOrigin 用原始 url 重新读真实宽高
+        (function (nd, oxx, oyy) {
+          var im2 = new Image();
+          im2.onload = function () {
+            var w = Math.min(im2.naturalWidth, 600), h = (im2.naturalHeight / im2.naturalWidth) * w;
+            if (w && h) {
+              nd.w = w; nd.h = h; nd.x = center.x + oxx - w / 2; nd.y = center.y + oyy - h / 2;
+              nd.nW = im2.naturalWidth; nd.nH = im2.naturalHeight;
+              renderNode(nd);
+            }
+          };
+          im2.src = rawUrl;
+        })(node, ox, oy);
+      });
+      toast('🫘 洗图完成，共 ' + total + ' 张', 'ok');
+    }).catch(function (e) {
+      btn.disabled = false; btn.textContent = '🫘 开始洗图';
+      removeNode(ph.id);
+      toast('豆包洗图出错: ' + ((e && e.message) || e), 'err');
+    });
+  }
+
+  function openWash() {
+    panelEl.style.display = 'block';
+    renderWashRefs(); watchRefs();
+    loadStyles();
+    if (!window.__wash_poll_timer) {
+      window.__wash_poll_timer = setInterval(function () {
+        if (panelEl.style.display !== 'none') renderWashRefs();
+      }, 500);
+    }
+  }
+  function closeWash() { panelEl.style.display = 'none'; }
+
+  // 风格库（服务端共享）：加载 / 套用 / 保存 / 删除
+  var _washStyles = [];
+  function loadStyles() {
+    fetch('/wash-styles').then(function (r) { return r.json(); }).then(function (d) {
+      _washStyles = (d && d.styles) || [];
+      var sel = $('db-style-lib');
+      if (!sel) return;
+      var cur = sel.value;
+      sel.innerHTML = '<option value="">— 风格库（共享）—</option>';
+      _washStyles.forEach(function (s) {
+        var o = document.createElement('option');
+        o.value = s.name; o.textContent = s.name;
+        sel.appendChild(o);
+      });
+      if (cur) sel.value = cur;
+    }).catch(function () {});
+  }
+  function applyStyle() {
+    var sel = $('db-style-lib');
+    var name = sel && sel.value;
+    if (!name) return;
+    for (var i = 0; i < _washStyles.length; i++) {
+      if (_washStyles[i].name === name) { $('db-prompt').value = _washStyles[i].prompt; toast('已套用风格：' + name, 'ok'); return; }
+    }
+  }
+  function saveStyle() {
+    var name = (($('db-style-name') || {}).value || '').trim();
+    var pt = $('db-prompt').value.trim();
+    if (!name) { toast('先给风格起个名字', 'err'); return; }
+    if (!pt) { toast('提示词为空，先分析场景或填提示词', 'err'); return; }
+    fetch('/wash-style', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, prompt: pt }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.success) { toast('已保存风格：' + name, 'ok'); loadStyles(); }
+        else { toast('保存失败：' + ((d && d.error) || '未知'), 'err'); }
+      }).catch(function () { toast('保存失败（网络）', 'err'); });
+  }
+  function deleteStyle() {
+    var sel = $('db-style-lib');
+    var name = sel && sel.value;
+    if (!name) { toast('先在下拉里选一个要删的风格', 'err'); return; }
+    fetch('/wash-style?name=' + encodeURIComponent(name), { method: 'DELETE' })
+      .then(function (r) { return r.json(); })
+      .then(function () { toast('已删除：' + name, 'ok'); loadStyles(); })
+      .catch(function () { toast('删除失败（网络）', 'err'); });
+  }
+
+  // 面板可拖动（按住标题栏拖动）
+  (function initDrag() {
+    var title = $('db-wash-title');
+    if (!title) return;
+    var sx = 0, sy = 0, px = 0, py = 0, dragging = false;
+    title.addEventListener('mousedown', function (e) {
+      dragging = true;
+      sx = e.clientX; sy = e.clientY;
+      var r = panelEl.getBoundingClientRect();
+      px = r.left; py = r.top;
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      panelEl.style.left = (px + e.clientX - sx) + 'px';
+      panelEl.style.top = (py + e.clientY - sy) + 'px';
+      panelEl.style.right = 'auto';
+    });
+    document.addEventListener('mouseup', function () { dragging = false; });
+  })();
+
+  $('db-wash-close').onclick = closeWash;
+  $('db-cancel').onclick = closeWash;
+  $('db-go').onclick = submitWash;
+  $('db-analyze').onclick = analyzeScene;
+  $('db-style-lib').onchange = applyStyle;
+  $('db-style-save').onclick = saveStyle;
+  $('db-style-del').onclick = deleteStyle;
+
+  // 工具栏按钮：插到「3D角度生成」按钮后（立即执行 + DOMContentLoaded 兜底，防重）
+  var _washBtnAdded = false;
+  function makeWashBtn() {
+    var b = document.createElement('button');
+    b.textContent = '🫘 洗图';
+    b.title = '豆包 Seedream 5.5 洗图：保持产品不变，场景重绘成实拍质感';
+    b.style.cssText = 'background:transparent;color:var(--dim);border:none;border-radius:16px;padding:9px 13px;cursor:pointer;font-size:12px;font-weight:500';
+    b.onclick = openWash;
+    return b;
+  }
+  function addToolbarBtn() {
+    if (_washBtnAdded) return;
+    var tb = document.getElementById('toolbar');
+    if (!tb) return;
+    var angleBtn = null;
+    var btns = tb.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var oc = btns[i].getAttribute('onclick') || '';
+      if (oc.indexOf('openAngle') !== -1) { angleBtn = btns[i]; break; }
+    }
+    var b = makeWashBtn();
+    if (angleBtn) {
+      angleBtn.parentNode.insertBefore(b, angleBtn.nextSibling);
+    } else {
+      var badge = document.getElementById('save-badge');
+      if (badge) tb.insertBefore(b, badge); else tb.appendChild(b);
+    }
+    _washBtnAdded = true;
+  }
+  addToolbarBtn();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addToolbarBtn);
+  }
+})();
+/* __DOUBAO_WASH_END__ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 })();
 
 /* ===== [新增 2026-09-29] 修复聊天框生图参考图不生效 =====
@@ -4549,6 +5967,585 @@ _agentGen = async function(prompt, refUrls, onDone) {
     }
     return _orig(n, mdl, pt, sz, rt, refs);
   };
+})();
+</script>
+
+<!-- ===== [新增 2026-11-30] 视觉整容第一刀：工具栏/生图面板/空状态 ===== -->
+<style>
+  /* 工具栏更精致 */
+  #toolbar { padding: 5px 8px; border-radius: 20px; }
+  #toolbar button, #toolbar span { padding: 8px 11px; border-radius: 13px; font-size: 11.5px; }
+  #toolbar button.primary { padding: 9px 16px; font-size: 12px; }
+  #toolbar .sep { margin: 0 6px; }
+
+  /* 生图面板：更精致 */
+  #gen-panel { width: 470px; padding: 24px; gap: 16px; border-radius: 24px; }
+  #gen-panel h3 { font-size: 16px; font-weight: 520; letter-spacing: -.01em; }
+  #gen-panel textarea { min-height: 84px; font-size: 13.5px; padding: 15px 17px; border-radius: 15px; }
+  .btn-gen { padding: 13px 30px; border-radius: 15px; font-size: 13.5px; font-weight: 520; }
+  .btn-cancel { border-radius: 15px; }
+
+  /* 空画布引导 */
+  #canvas-hint {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    z-index: 5; pointer-events: none; text-align: center; color: var(--dim);
+    font-size: 14px; letter-spacing: -.01em; transition: opacity .5s ease;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  #canvas-hint .ch-icon { font-size: 46px; opacity: .45; }
+  #canvas-hint.hidden { opacity: 0; }
+</style>
+<script>
+(function(){
+  if (window.__canvas_hint_installed) return;
+  window.__canvas_hint_installed = true;
+  function ensureHint() {
+    if (document.getElementById('canvas-hint')) return;
+    var el = document.createElement('div');
+    el.id = 'canvas-hint';
+    el.innerHTML = '<div class="ch-icon">✨</div><div>双击空白开始生图 · 拖入图片到画布 · Ctrl+V 粘贴</div>';
+    document.body.appendChild(el);
+    setInterval(function() {
+      var has = false;
+      try { var layer = document.getElementById('nodes-layer'); has = layer && layer.querySelectorAll('.node').length > 0; } catch(e) {}
+      if (has) el.classList.add('hidden'); else el.classList.remove('hidden');
+    }, 700);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureHint); else ensureHint();
+})();
+</script>
+
+<!-- ===== [新增 2026-11-30] 工具栏收纳：次要按钮收进「⋯更多」 ===== -->
+<style>
+#toolbar-more-menu { display:none; position:fixed; z-index:500; background:var(--panel); backdrop-filter:blur(40px); -webkit-backdrop-filter:blur(40px); border:1px solid var(--border); border-radius:14px; padding:8px; box-shadow:0 8px 32px rgba(0,0,0,.5); flex-wrap:wrap; gap:4px; max-width:300px; }
+#toolbar-more-menu.open { display:flex; }
+#toolbar-more-menu button { background:var(--faint); color:var(--text); border:.5px solid var(--border); border-radius:10px; padding:7px 11px; cursor:pointer; font-size:11.5px; transition:all .2s ease; }
+#toolbar-more-menu button:hover { background:rgba(255,255,255,.06); border-color:rgba(77,138,240,.3); }
+</style>
+<script>
+(function(){
+  if (window.__toolbar_tidy) return;
+  window.__toolbar_tidy = true;
+  function tidy() {
+    var tb = document.getElementById('toolbar');
+    if (!tb || tb.getAttribute('data-tidy')) return;
+    tb.setAttribute('data-tidy', '1');
+    var keepTitles = ['放大 (+)', '缩小 (-)', '撤销 (Ctrl+Z)', '重做 (Ctrl+Shift+Z)'];
+    var keepIds = ['zoom-label', 'ui-mode-badge', 'save-badge', 'who-label', 'brain-search-btn', 'light-btn'];
+    var keepTexts = ['AI生图', '对话改图', '角度', '洗图', '便签', '🧠', '🤖', '🔑'];
+    var toMove = [], seps = [];
+    Array.prototype.forEach.call(tb.children, function(el) {
+      if (el.classList && el.classList.contains('sep')) { seps.push(el); return; }
+      var t = (el.textContent || '').trim();
+      var keep = el.tagName === 'SELECT' || (el.classList && el.classList.contains('primary'));
+      if (el.id && keepIds.indexOf(el.id) !== -1) keep = true;
+      if (el.getAttribute && keepTitles.indexOf(el.getAttribute('title') || '') !== -1) keep = true;
+      for (var i = 0; i < keepTexts.length; i++) { if (t.indexOf(keepTexts[i]) !== -1) keep = true; }
+      if (!keep) toMove.push(el);
+    });
+    if (!toMove.length) return;
+    seps.forEach(function(s) { if (s.parentNode) s.parentNode.removeChild(s); });
+    var moreBtn = document.createElement('button');
+    moreBtn.id = 'toolbar-more';
+    moreBtn.title = '更多工具';
+    moreBtn.textContent = '⋯ 更多';
+    moreBtn.style.cssText = 'background:transparent;color:var(--dim);border:none;padding:8px 11px;border-radius:13px;cursor:pointer;font-size:11.5px;font-weight:420';
+    var menu = document.createElement('div');
+    menu.id = 'toolbar-more-menu';
+    toMove.forEach(function(el) { menu.appendChild(el); });
+    var badge = document.getElementById('save-badge');
+    if (badge) tb.insertBefore(moreBtn, badge); else tb.appendChild(moreBtn);
+    document.body.appendChild(menu);
+    moreBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var r = moreBtn.getBoundingClientRect();
+      menu.style.top = (r.bottom + 8) + 'px';
+      menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 320)) + 'px';
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!menu.contains(e.target) && e.target !== moreBtn) menu.classList.remove('open');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
+})();
+</script>
+
+<!-- ===== [新增 2026-11-30] 图标升级：emoji → SVG 线性图标 ===== -->
+<script>
+(function(){
+  if (window.__icon_upgrade) return;
+  window.__icon_upgrade = true;
+  function ic(inner) {
+    return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">' + inner + '</svg>';
+  }
+  var I = {
+    sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+    chat: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.1-1L4 20l1-4.3a8.5 8.5 0 1 1 16-4.2z"/>',
+    cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/>',
+    note: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    brain: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    bot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>',
+    key: '<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 4M16 8l3 3"/>',
+    save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/>',
+    undo: '<path d="M8 5L3 10l5 5"/><path d="M3 10h11a6 6 0 0 1 0 12h-2"/>',
+    redo: '<path d="M16 5l5 5-5 5"/><path d="M21 10H10a6 6 0 0 0 0 12h2"/>',
+    zoomIn: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8 11h6M11 8v6"/>',
+    zoomOut: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8 11h6"/>',
+    fit: '<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>',
+    home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+    pencil: '<path d="M4 20l4-1L20 7l-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    dots: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+    alignL: '<path d="M4 6h16M4 12h10M4 18h16"/>',
+    alignD: '<path d="M4 7h16M4 17h16M4 7v10M20 7v10"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>'
+  };
+  function setIcon(btn, iconName, label) {
+    if (!btn || btn.getAttribute('data-ic')) return;
+    btn.setAttribute('data-ic', '1');
+    var html = ic(I[iconName]);
+    if (label) html += '<span style="margin-left:5px">' + label + '</span>';
+    btn.innerHTML = html;
+    btn.style.display = 'inline-flex';
+    btn.style.alignItems = 'center';
+    btn.style.justifyContent = 'center';
+  }
+  function match(btn) {
+    var title = btn.getAttribute('title') || '';
+    var text = (btn.textContent || '').trim();
+    var id = btn.id || '';
+    if (id === 'who-label') return ['user', text === '👤 我是谁' ? '我是谁' : text];
+    if (id === 'brain-search-btn') return ['search', '谁做过类似的'];
+    if (title === '新建项目') return ['plus', ''];
+    if (title === '重命名项目') return ['pencil', ''];
+    if (title === '删除项目') return ['trash', ''];
+    if (title === '适应全部 (F)') return ['fit', '适应'];
+    if (title === '重置视图 (0)') return ['home', ''];
+    if (title === '撤销 (Ctrl+Z)') return ['undo', ''];
+    if (title === '重做 (Ctrl+Shift+Z)') return ['redo', ''];
+    if (title === '放大 (+)') return ['zoomIn', ''];
+    if (title === '缩小 (-)') return ['zoomOut', ''];
+    if (title === '切换描述语言') return ['globe', '中文'];
+    if (title === '复制 (Ctrl+D)') return ['copy', ''];
+    if (title === '风格记忆') return ['brain', ''];
+    if (title === 'AI助手') return ['bot', ''];
+    if (title === 'API Key') return ['key', ''];
+    if (title === '更多工具') return ['dots', '更多'];
+    if (text.indexOf('AI生图') !== -1) return ['sparkle', 'AI生图'];
+    if (text.indexOf('对话改图') !== -1) return ['chat', '对话改图'];
+    if (text.indexOf('角度') !== -1) return ['cube', '角度'];
+    if (text.indexOf('便签') !== -1) return ['note', '便签'];
+    if (text === '清空') return ['trash', '清空'];
+    if (text === '⫷') return ['alignL', ''];
+    if (text === '⬍') return ['alignD', ''];
+    if (text === '🗑️') return ['trash', ''];
+    if (text === '📋') return ['copy', ''];
+    if (text === '🏠') return ['home', ''];
+    if (text === '💾') return ['save', ''];
+    return null;
+  }
+  function run() {
+    var containers = [document.getElementById('toolbar'), document.getElementById('toolbar-more-menu')];
+    containers.forEach(function(c) {
+      if (!c) return;
+      c.querySelectorAll('button').forEach(function(btn) {
+        var m = match(btn);
+        if (m) setIcon(btn, m[0], m[1]);
+      });
+    });
+    var save = document.getElementById('save-badge');
+    if (save && !save.getAttribute('data-ic')) {
+      save.setAttribute('data-ic', '1');
+      save.innerHTML = ic(I.save);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 150); }); else setTimeout(run, 150);
+
+  
+})();
+</script>
+
+<!-- ===== [新增 2026-11-30] 字号调大 + 整体提亮 ===== -->
+<style>
+  :root {
+    --bg: #1a2130;
+    --panel: rgba(34,42,56,.92);
+    --card: rgba(42,51,68,.85);
+    --text: #f4f2ef;
+    --dim: #a5a3a1;
+    --border: rgba(255,255,255,.10);
+  }
+  body { font-weight: 400; }
+  #toolbar button, #toolbar span { font-size: 12.5px; }
+  #toolbar button.primary { font-size: 13px; }
+  #toolbar-more-menu button { font-size: 12.5px; }
+  #gen-panel h3 { font-size: 17px; }
+  #gen-panel textarea { font-size: 14px; }
+  .row label { font-size: 12.5px; }
+  .row select, .row input { font-size: 13px; }
+  .row2 label { font-size: 12px; }
+  #gen-panel .btn-gen, #gen-panel .btn-cancel { font-size: 13.5px; }
+  #gen-panel small { font-size: 12px; }
+  .node .label { font-size: 12px; color: var(--text); }
+  .node .actions button { font-size: 12px; }
+</style>
+
+<!-- ===== [新增 2026-12-01] 感觉记忆：对 AI 说「记住这个感觉」存当前图+提示词+风格，之后「用记住的感觉 生成…」复用（只追加，不改旧代码） ===== -->
+<script>
+(function(){
+  if (window.__feel_memory_installed) return;
+  window.__feel_memory_installed = true;
+
+  function feelGet() {
+    try { return JSON.parse(localStorage.getItem('canvas_feel_memory') || 'null'); } catch(e) { return null; }
+  }
+  function feelSet(m) { localStorage.setItem('canvas_feel_memory', JSON.stringify(m)); }
+  function feelClear() { localStorage.removeItem('canvas_feel_memory'); }
+
+  // 当前参考图：选中图 → 对话最后生成 → 画布最后一张完成的图
+  function currentRefUrl() {
+    if (sel.size >= 1) {
+      var id = sel.values().next().value;
+      var n = findNode(id);
+      if (n && n.type === 'image' && n.url) return n.url;
+    }
+    if (agentCtx.lastNodeId) {
+      var ln = findNode(agentCtx.lastNodeId);
+      if (ln && ln.url) return ln.url;
+    }
+    if (agentCtx.refs && agentCtx.refs.length) return agentCtx.refs[agentCtx.refs.length - 1];
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      if (nodes[i].type === 'image' && nodes[i].status === 'done' && nodes[i].url) return nodes[i].url;
+    }
+    return null;
+  }
+
+  function currentPrompt() {
+    var gp = document.getElementById('gen-prompt');
+    if (gp && gp.value && gp.value.trim()) return gp.value.trim();
+    if (typeof canvasMemory !== 'undefined' && canvasMemory.prompts && canvasMemory.prompts.length) {
+      return canvasMemory.prompts[0].text;
+    }
+    return '';
+  }
+
+  function currentStyles() {
+    if (typeof getActiveStyles === 'function') return getActiveStyles();
+    return [];
+  }
+
+  function doRemember(cmd, inp) {
+    var refUrl = currentRefUrl();
+    // data URL 太大不存图，避免撑爆 localStorage
+    if (refUrl && refUrl.indexOf('data:') === 0 && refUrl.length > 200000) refUrl = null;
+    var mem = {
+      refUrl: refUrl,
+      prompt: currentPrompt(),
+      styles: currentStyles(),
+      angH: angH, angV: angV, angD: angD,
+      ts: Date.now()
+    };
+    feelSet(mem);
+    agentMsg('user', cmd); inp.value = ''; _sInputAutosize();
+    var html = '✅ 已记住现在的感觉：<br>';
+    if (refUrl) html += '· 参考图：<img src="' + refUrl + '" style="max-height:60px;border-radius:6px;margin:4px 0">已存<br>';
+    if (mem.prompt) html += '· 提示词：' + mem.prompt.substring(0, 60) + (mem.prompt.length > 60 ? '…' : '') + '<br>';
+    if (mem.styles.length) html += '· 风格词：' + mem.styles.join('、') + '<br>';
+    html += '下次说「<b>用记住的感觉 生成…</b>」即可复用。';
+    agentMsg('bot', html);
+  }
+
+  function doUse(cmd, inp) {
+    var mem = feelGet();
+    if (!mem) {
+      agentMsg('user', cmd); inp.value = ''; _sInputAutosize();
+      agentMsg('bot', '🤔 还没记住过感觉。先对一张满意的图说「<b>记住这个感觉</b>」，之后才能复用。');
+      return;
+    }
+    var rest = cmd.replace(/^(用|按|套用)(记住的|刚才的|之前的|这个|那个)?(感觉|风格)\s*/i, '').trim();
+    agentMsg('user', cmd); inp.value = ''; _sInputAutosize();
+    var refs = mem.refUrl ? [mem.refUrl] : [];
+    var pt = rest || mem.prompt || '';
+    if (mem.styles && mem.styles.length) {
+      var missing = mem.styles.filter(function(w){ return pt.indexOf(w) === -1; });
+      if (missing.length) pt = pt + (pt ? '，' : '') + missing.join('，');
+    }
+    if (!pt) { agentMsg('bot', '⚠️ 记忆里没有提示词，请补充：<b>用记住的感觉 生成[描述]</b>'); return; }
+    // 恢复记忆里的角度（下次打开角度面板即生效）
+    if (typeof mem.angH === 'number') { angH = mem.angH; angV = mem.angV; angD = mem.angD; }
+    agentMsg('bot', '🎯 用记住的感觉生成' + (rest ? '：' + rest : '') + (refs.length ? '（带参考图）' : ''));
+    _agentGen(pt, refs, null);
+  }
+
+  function doView(cmd, inp) {
+    var mem = feelGet();
+    agentMsg('user', cmd); inp.value = ''; _sInputAutosize();
+    if (!mem) { agentMsg('bot', '还没记住过感觉。对满意的图说「<b>记住这个感觉</b>」。'); return; }
+    var html = '🧠 当前记住的感觉：<br>';
+    if (mem.refUrl) html += '· 参考图：<img src="' + mem.refUrl + '" style="max-height:60px;border-radius:6px;margin:4px 0"><br>';
+    if (mem.prompt) html += '· 提示词：' + mem.prompt + '<br>';
+    if (mem.styles && mem.styles.length) html += '· 风格词：' + mem.styles.join('、') + '<br>';
+    html += '· 角度：H' + mem.angH + '° / V' + mem.angV + '° / 景别' + mem.angD + '<br>';
+    html += '说「<b>用记住的感觉 生成…</b>」复用；「<b>清除记忆</b>」清空。';
+    agentMsg('bot', html);
+  }
+
+  function doClear(cmd, inp) {
+    feelClear();
+    agentMsg('user', cmd); inp.value = ''; _sInputAutosize();
+    agentMsg('bot', '🗑️ 已清除记住的感觉。');
+  }
+
+  var _origAgentSend = A.agentSend;
+  A.agentSend = function() {
+    var inp = document.getElementById('s-input');
+    var cmd = inp ? inp.value.trim() : '';
+    if (!cmd) return _origAgentSend();
+    var lc = cmd.toLowerCase();
+
+    if (/^(记住|记下|保存)(这个|现在|当前)?(的)?(感觉|风格|这张图|这个|它)/.test(lc)) { doRemember(cmd, inp); return; }
+    if (/^(用|按|套用)(记住的|刚才的|之前的|这个|那个)?(感觉|风格)/.test(lc)) { doUse(cmd, inp); return; }
+    if (/^(查看记忆|看看记忆|看下记忆|我的记忆|记忆是什么|记住了什么|查看感觉)/.test(lc)) { doView(cmd, inp); return; }
+    if (/^(清除记忆|清空记忆|删除记忆|忘记记忆|清除记住|忘掉记忆)/.test(lc)) { doClear(cmd, inp); return; }
+
+    return _origAgentSend();
+  };
+})();
+</script>
+
+<!-- ===== [新增 2026-12-01] 宠物助手：常驻悬浮球 + 独立聊天框，团队共享记忆（只追加，不改旧代码） ===== -->
+<style>
+#pet-fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 9000;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(135deg, #3d78e0, #4d8af0);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; box-shadow: 0 8px 28px rgba(60,120,220,.4);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+#pet-fab:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 34px rgba(60,120,220,.55); }
+#pet-fab .pet-dot {
+  position: absolute; top: 2px; right: 2px; width: 14px; height: 14px;
+  border-radius: 50%; background: #4ade80; border: 2px solid #1a2130;
+}
+#pet-panel {
+  position: fixed; right: 22px; bottom: 92px; z-index: 9000;
+  width: 340px; height: 500px;
+  background: var(--panel, rgba(34,42,56,.96));
+  backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 18px;
+  box-shadow: 0 16px 56px rgba(0,0,0,.55);
+  display: none; flex-direction: column; overflow: hidden;
+}
+#pet-panel.open { display: flex; }
+#pet-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-bottom: 1px solid var(--border, rgba(255,255,255,.08));
+  background: linear-gradient(135deg, rgba(77,138,240,.16), rgba(60,120,220,.08));
+}
+#pet-head b { font-size: 14px; color: var(--text, #f4f2ef); display: flex; align-items: center; gap: 8px; }
+#pet-head .pet-sub { font-size: 11px; color: var(--dim, #a5a3a1); margin-top: 2px; font-weight: 400; }
+#pet-head button { background: none; border: none; color: var(--dim, #a5a3a1); cursor: pointer; font-size: 18px; line-height: 1; }
+#pet-head button:hover { color: var(--text, #f4f2ef); }
+#pet-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.pet-msg { max-width: 86%; padding: 8px 12px; border-radius: 13px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+.pet-msg.user { align-self: flex-end; background: linear-gradient(135deg, #3d78e0, #4d8af0); color: #fff; border-bottom-right-radius: 4px; }
+.pet-msg.bot { align-self: flex-start; background: var(--faint, rgba(255,255,255,.05)); color: var(--text, #f4f2ef); border: 1px solid var(--border, rgba(255,255,255,.08)); border-bottom-left-radius: 4px; }
+.pet-msg.sys { align-self: center; background: none; color: var(--dim, #a5a3a1); font-size: 11px; padding: 2px 8px; }
+.pet-msg .mem-tag { display: inline-block; margin: 3px 6px 0 0; padding: 2px 8px; border-radius: 8px; background: rgba(77,138,240,.16); color: #6ba3f7; font-size: 11px; }
+.pet-msg .mem-who { color: #6ba3f7; }
+#pet-input { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border, rgba(255,255,255,.08)); }
+#pet-input textarea {
+  flex: 1; background: rgba(0,0,0,.3); color: var(--text, #f4f2ef);
+  border: .5px solid var(--border, rgba(255,255,255,.12)); padding: 9px 12px;
+  border-radius: 12px; font-size: 12.5px; outline: none; resize: none;
+  max-height: 100px; min-height: 38px; line-height: 1.5; font-family: inherit;
+}
+#pet-input textarea:focus { border-color: rgba(77,138,240,.4); }
+#pet-input button {
+  background: linear-gradient(135deg, #3d78e0, #4d8af0); color: #fff; border: none;
+  border-radius: 12px; padding: 0 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+}
+#pet-input button:hover { filter: brightness(1.08); }
+</style>
+<script>
+(function(){
+  if (window.__pet_assistant_installed) return;
+  window.__pet_assistant_installed = true;
+
+  var _lastMemIds = [];
+
+  function petWho() { return localStorage.getItem('canvas_who') || '设计师'; }
+  function petEsc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function petAddMsg(cls, html) {
+    var box = document.getElementById('pet-msgs');
+    if (!box) return;
+    var div = document.createElement('div');
+    div.className = 'pet-msg ' + cls;
+    div.innerHTML = html;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function petSend() {
+    var ta = document.getElementById('pet-ta');
+    var cmd = ta.value.trim();
+    if (!cmd) return;
+    petAddMsg('user', petEsc(cmd));
+    ta.value = ''; ta.style.height = 'auto';
+    var who = petWho();
+    var lc = cmd.toLowerCase();
+
+    // 看图记风格：框选了图 + 提到「风格/场景/这张图」，交给视觉模型提取风格
+    var styleReq = /^(记住|记下)/.test(lc) && /(风格|场景|这张图|这图|框选|参考图)/.test(cmd);
+    if (styleReq) {
+      petAddMsg('sys', '👀 正在看图分析场景风格…');
+      window.__canvasGetSelImageDataUrl().then(function(dataUrl) {
+        var box = document.getElementById('pet-msgs');
+        var last = box.lastElementChild;
+        if (last && last.classList.contains('sys') && last.textContent.indexOf('看图') !== -1) last.remove();
+        if (!dataUrl) {
+          petAddMsg('bot', '🤔 画布上没找到图。请先在画布上放一张图（或点一下选中它），再对我说「记住这个场景的风格」。');
+          return;
+        }
+        petAddMsg('sys', '👀 正在看图分析场景风格…');
+        fetch('/pet/remember-style', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ who: who, image_b64: dataUrl })
+        }).then(function(r){ return r.json(); }).then(function(d){
+          var box2 = document.getElementById('pet-msgs');
+          var last2 = box2.lastElementChild;
+          if (last2 && last2.classList.contains('sys') && last2.textContent.indexOf('看图') !== -1) last2.remove();
+          if (d.ok) {
+            petAddMsg('bot', '✅ 已记住这个场景的风格：<br>' + petEsc(d.style || d.rec.text));
+          } else {
+            petAddMsg('bot', '❌ 看图失败：' + petEsc(d.error || '未知'));
+          }
+        }).catch(function(e){
+          var box3 = document.getElementById('pet-msgs');
+          var last3 = box3.lastElementChild;
+          if (last3 && last3.classList.contains('sys') && last3.textContent.indexOf('看图') !== -1) last3.remove();
+          petAddMsg('bot', '❌ 看图失败：' + e.message);
+        });
+      }).catch(function(e){ petAddMsg('bot', '❌ 取图失败：' + e.message); });
+      return;
+    }
+
+    // 记住
+    var rem = cmd.match(/^(记住|记下|记着|别忘了|帮我记)[：:\s]*([\s\S]+)$/);
+    if (rem && rem[2].trim()) {
+      petAddMsg('sys', '💾 正在记住…');
+      fetch('/pet/remember', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ who: who, text: rem[2].trim() })
+      }).then(function(r){ return r.json(); }).then(function(d){
+        petAddMsg('bot', d.ok ? ('✅ 记住了：' + petEsc(d.rec.text)) : ('❌ ' + petEsc(d.error || '失败')));
+      }).catch(function(e){ petAddMsg('bot', '❌ 记忆保存失败：' + e.message); });
+      return;
+    }
+
+    // 查看记忆
+    if (/^(我记了什么|查看记忆|记忆列表|看看记忆|有哪些记忆|团队记了啥|查记忆)/.test(lc)) {
+      fetch('/pet/memory').then(function(r){ return r.json(); }).then(function(d){
+        var mems = d.mems || [];
+        if (!mems.length) { petAddMsg('bot', '📭 团队还没人记过东西。对我说「<b>记住 XXX</b>」就能存下来。'); return; }
+        _lastMemIds = mems.map(function(m){ return m.id; });
+        var html = '📌 团队共享记忆（共 ' + mems.length + ' 条，最新在前）：';
+        mems.slice(0, 20).forEach(function(m, i){
+          html += '<br><span class="mem-tag">#' + (i + 1) + '</span> <span class="mem-who">' + petEsc(m.who) + '</span>：' + petEsc(m.text);
+        });
+        html += '<br><span style="color:var(--dim);font-size:11px">删除某条：输入「删除第N条」；清空：输入「清空记忆」</span>';
+        petAddMsg('bot', html);
+      }).catch(function(e){ petAddMsg('bot', '❌ 读取记忆失败：' + e.message); });
+      return;
+    }
+
+    // 删除第N条
+    var del = cmd.match(/^(删除|删掉)第?(\d+)(条)?/);
+    if (del) {
+      var n = parseInt(del[2], 10);
+      var id = _lastMemIds[n - 1];
+      if (!id) { petAddMsg('bot', '🤔 没找到第 ' + n + ' 条。先「查看记忆」再看编号。'); return; }
+      fetch('/pet/memory/delete', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id })
+      }).then(function(r){ return r.json(); }).then(function(d){
+        petAddMsg('bot', d.ok ? '🗑️ 已删除第 ' + n + ' 条。' : '❌ 删除失败');
+        _lastMemIds = [];
+      }).catch(function(e){ petAddMsg('bot', '❌ 删除失败：' + e.message); });
+      return;
+    }
+
+    // 清空记忆
+    if (/^(清空记忆|清除记忆|清空所有记忆)/.test(lc)) {
+      fetch('/pet/memory/clear', { method: 'POST' }).then(function(r){ return r.json(); }).then(function(d){
+        petAddMsg('bot', d.ok ? '🗑️ 已清空全部团队记忆。' : '❌ 清空失败');
+        _lastMemIds = [];
+      }).catch(function(e){ petAddMsg('bot', '❌ 清空失败：' + e.message); });
+      return;
+    }
+
+    // 默认：聊天
+    petAddMsg('sys', '💭 思考中…');
+    fetch('/pet/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ who: who, message: cmd })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      var box = document.getElementById('pet-msgs');
+      var last = box.lastElementChild;
+      if (last && last.classList.contains('sys') && last.textContent.indexOf('思考') !== -1) last.remove();
+      petAddMsg('bot', petEsc(d.success ? (d.reply || '（空回复）') : ('出错：' + (d.error || '未知'))));
+    }).catch(function(e){
+      var box = document.getElementById('pet-msgs');
+      var last = box.lastElementChild;
+      if (last && last.classList.contains('sys') && last.textContent.indexOf('思考') !== -1) last.remove();
+      petAddMsg('bot', '❌ 聊天失败：' + e.message);
+    });
+  }
+
+  function petAutosize() {
+    var ta = document.getElementById('pet-ta');
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 100) + 'px';
+  }
+
+  function petBuild() {
+    if (document.getElementById('pet-fab')) return;
+    var fab = document.createElement('button');
+    fab.id = 'pet-fab'; fab.title = '宠物助手 · 小宠';
+    fab.innerHTML = '🐱<span class="pet-dot"></span>';
+
+    var panel = document.createElement('div');
+    panel.id = 'pet-panel';
+    panel.innerHTML =
+      '<div id="pet-head"><div><b>🐱 小宠<span class="pet-sub">团队共享记忆 · 随时叫我</span></b></div><button id="pet-close" title="收起">×</button></div>' +
+      '<div id="pet-msgs"></div>' +
+      '<div id="pet-input"><textarea id="pet-ta" rows="1" placeholder="跟我聊聊，或说「记住 XXX」…"></textarea><button id="pet-send">发送</button></div>';
+
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+
+    fab.addEventListener('click', function(){ panel.classList.toggle('open'); if (panel.classList.contains('open')) document.getElementById('pet-ta').focus(); });
+    document.getElementById('pet-close').addEventListener('click', function(){ panel.classList.remove('open'); });
+    document.getElementById('pet-send').addEventListener('click', petSend);
+    document.getElementById('pet-ta').addEventListener('input', petAutosize);
+    document.getElementById('pet-ta').addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); petSend(); }
+    });
+
+    petAddMsg('bot', '喵～我是<b>小宠</b>🐱，团队的小助手。<br>· 说「<b>记住 XXX</b>」我帮你存<br>· 说「<b>查看记忆</b>」看大家都记了啥<br>· 其它随便聊');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', petBuild); else petBuild();
 })();
 </script>
 </body>
