@@ -5874,6 +5874,106 @@ async function submitDoubao55(n, mdl, pt, sz, rt, refs) {
 
 
 
+
+/* ===== [新增 2026-12-16] AI生图「跟随参考图」比例选项（只追加，不改已有代码） ===== */
+(function(){
+  if (window.__gen_ref_ratio_installed) return;
+  window.__gen_ref_ratio_installed = true;
+
+  var EXTRA_OPTS = ['2:3','3:2','4:5','5:4','21:9'];
+  var ALL_RATIOS = ['1:1','2:3','3:4','4:5','5:4','4:3','3:2','16:9','9:16','21:9'];
+  var DOUBAO_RATIOS = ['1:1','3:4','4:3','9:16','16:9','3:2','2:3','21:9'];
+
+  function ensureRatioOption(sel, val) {
+    if (!sel || !val) return;
+    for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === val) return; }
+    var o = document.createElement('option');
+    o.value = val; o.textContent = val;
+    sel.appendChild(o);
+  }
+  function installSelect(selId) {
+    var sel = document.getElementById(selId);
+    if (!sel) return;
+    EXTRA_OPTS.forEach(function(v){ ensureRatioOption(sel, v); });
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === 'ref') has = true; }
+    if (!has) {
+      var o = document.createElement('option');
+      o.value = 'ref'; o.textContent = '跟随参考图';
+      sel.appendChild(o);
+    }
+  }
+  installSelect('gen-ratio');
+  installSelect('s-ratio');
+
+  function pickNearestRatio(w, h, isDoubao) {
+    var list = isDoubao ? DOUBAO_RATIOS : ALL_RATIOS;
+    var target = w / h;
+    var best = list[0], bestDiff = Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i].split(':');
+      var r = parseFloat(p[0]) / parseFloat(p[1]);
+      var d = Math.abs(Math.log(r / target));
+      if (d < bestDiff) { bestDiff = d; best = list[i]; }
+    }
+    return best;
+  }
+  function getImageSize(url) {
+    return new Promise(function(resolve){
+      var img = new Image();
+      img.onload = function(){ resolve({ w: img.naturalWidth, h: img.naturalHeight }); };
+      img.onerror = function(){ resolve(null); };
+      img.src = url;
+    });
+  }
+  async function applyRefRatio(refs, warnFn) {
+    if (!refs || !refs.length) {
+      if (warnFn) warnFn('「跟随参考图」需要先添加参考图');
+      return null;
+    }
+    var sz = await getImageSize(refs[0]);
+    if (!sz || !sz.w || !sz.h) {
+      if (warnFn) warnFn('读取参考图尺寸失败');
+      return null;
+    }
+    var mdlEl = document.getElementById('gen-model');
+    var mdl = mdlEl ? mdlEl.value : '';
+    var ratio = pickNearestRatio(sz.w, sz.h, mdl.indexOf('doubao') === 0);
+    return { ratio: ratio, w: sz.w, h: sz.h };
+  }
+
+  // 1) 主 AI 生图面板（#gen-ratio）
+  var _origGenerate = generate;
+  generate = async function(){
+    var sel = document.getElementById('gen-ratio');
+    if (!sel || sel.value !== 'ref') return _origGenerate.apply(this, arguments);
+    var refs = (typeof getRefs === 'function') ? getRefs() : [];
+    var info = await applyRefRatio(refs, function(msg){ if (typeof toast === 'function') toast(msg, 'err'); });
+    if (!info) return;
+    ensureRatioOption(sel, info.ratio);
+    var prev = sel.value;
+    sel.value = info.ratio;
+    if (typeof toast === 'function') toast('跟随参考图 ' + info.w + '×' + info.h + ' → 比例 ' + info.ratio, 'ok');
+    try { return await _origGenerate.apply(this, arguments); }
+    finally { sel.value = prev; }
+  };
+  if (window.A) window.A.generate = generate;
+
+  // 2) 聊天框生图（#s-ratio）
+  var _origAgentGenRef = _agentGen;
+  _agentGen = async function(prompt, refUrls, onDone){
+    var sel = document.getElementById('s-ratio');
+    if (!sel || sel.value !== 'ref') return _origAgentGenRef.apply(this, arguments);
+    var info = await applyRefRatio(refUrls || [], function(msg){ if (typeof agentMsg === 'function') agentMsg('bot', '⚠️ ' + msg + '（请先双击画布上的图或上传参考图）'); });
+    if (!info) return;
+    ensureRatioOption(sel, info.ratio);
+    var prev = sel.value;
+    sel.value = info.ratio;
+    try { return await _origAgentGenRef.apply(this, arguments); }
+    finally { sel.value = prev; }
+  };
+})();
+
 })();
 
 /* ===== [新增 2026-09-29] 修复聊天框生图参考图不生效 =====
